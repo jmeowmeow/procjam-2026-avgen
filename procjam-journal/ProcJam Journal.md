@@ -3,3 +3,5 @@
 [[Moodboard]]
 
 [[Resources]]
+
+[[Journal]]

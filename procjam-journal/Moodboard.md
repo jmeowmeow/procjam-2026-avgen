@@ -1,13 +1,13 @@
 Extracted as notes and links:
 
-In [[Resources]]
+In [[Resources]] and [[Examples]]
 * Free game assets
 * Parametric face explorer
 * Itch avatar generator projects
 
 Platform / Tech Stack
 * HTML5/js/Canvas/SVG?
-* deployed to GitHub Pages?
+* deployed to GitHub Pages? [procjam-2026-avgen](https://jmeowmeow.github.io/procjam-2026-avgen/)
 
 Tools
 * Paint, Inkscape, The Gimp ("GNU Imp" if you prefer)
@@ -15,8 +15,8 @@ Tools
 Other references
 * Visual novel expression sprites (look for free game assets or examples)
 * "Today I Feel" -- social psychology references, expressions; neurodiverse art or jewelry design; pain scale; energy scale.
-* Comic art simple pose references and other basics of expressive character design: Scott McCloud, Making Comics. The redblobgames article points to McCloud directly as a source.
-* Dolling - kisekae (base doll and wardrobe; UI interaction?)
+* Comic art simple pose references and other basics of expressive character design: Scott McCloud, Making Comics. The redblobgames parametric [face-generator](https://www.redblobgames.com/x/1845-face-generator/ "1845-face-generator")  points to McCloud directly as a source.
+* Dolling - kisekae (base doll and wardrobe; UI interaction?) e.g. [Dollie Palace](https://dolliepalace.com/), [Avatar Palace](https://www.avatarpalace.net/) - online themed chat revival.
 * Picrew - avatar generator style, including backgrounds, overlays, UI interaction
 * Prior jam art -- the generative collectable card art
 * Master of Magic -- simple pixel art in a specific format for hero avatars

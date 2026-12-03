@@ -1,3 +1,7 @@
+See also [[Examples]] relevant to avatar generation and UX.
+
+----
+
 From ProcJam Discord, courtesy of tomnullpointer and redblobgames
 
 randomhelp request: pre-unblocking help on starting tech stack, art, and/or approaches for a procgen character avatar generator.
@@ -15,18 +19,8 @@ I have worked with SVG, a bit, and HTML Canvas, but, well, seeing examples of ho
 My own prior art is a direct homage to Tamsin's Weatherpixie, [https://pixiereport.com/](https://pixiereport.com/ "https://pixiereport.com/") which I love as a project but vexes me as a program.
 
 From Tom:
-[https://opengameart.org/](https://opengameart.org/ "https://opengameart.org/")
+[https://opengameart.org/](https://opengameart.org/)
 
-Might be worth looking at the previous years procjam entries on itch im sure theres been some stuff in the same vein.
-
-Might be worth looking through itch too, there a lot of avatar generator stuff on there iirc
-[https://johannahelena.itch.io/rpg-avatar](https://johannahelena.itch.io/rpg-avatar "https://johannahelena.itch.io/rpg-avatar")
-![[johannahelena-rpg-avatar.png]]
-[https://imayazing.itch.io/avatar-maker-deluxe](https://imayazing.itch.io/avatar-maker-deluxe "https://imayazing.itch.io/avatar-maker-deluxe")
-![[imaya-zing-av-maker-delux.png]]
-
-From redblobgames:
-
-1. [https://observablehq.com/@stringertheory/procedural-face-exploration](https://observablehq.com/@stringertheory/procedural-face-exploration "https://observablehq.com/@stringertheory/procedural-face-exploration") (extension)
-2. [https://www.redblobgames.com/x/1845-face-generator/](https://www.redblobgames.com/x/1845-face-generator/ "https://www.redblobgames.com/x/1845-face-generator/") (original)
+Kenney's Game Assets - lots and lots, many CC0!  Also includes tools.
+https://kenney.nl/ https://kenney.itch.io/ Kenney Avatar Mixer in [[Examples]].
 
