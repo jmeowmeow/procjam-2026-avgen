@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "2026-12-02.md",
+                "file": "Moodboard.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-02"
+              "title": "Moodboard"
             }
           }
         ],
@@ -205,10 +205,10 @@
   },
   "active": "a0451b02ddd15f2c",
   "lastOpenFiles": [
+    "2026-12-02.md",
     "index.md",
     "ProcJam Journal.md",
     "2026-12-01.md",
-    "2026-12-02.md",
     "Resources.md",
     "procjam-mood-notes.png",
     "Moodboard.md",
