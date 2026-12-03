@@ -1,1 +1,27 @@
+Extracted as notes and links:
+
+In [[Resources]]
+* Free game assets
+* Parametric face explorer
+* Itch avatar generator projects
+
+Platform / Tech Stack
+* HTML5/js/Canvas/SVG?
+* deployed to GitHub Pages?
+
+Tools
+* Paint, Inkscape, The Gimp ("GNU Imp" if you prefer)
+
+Other references
+* Visual novel expression sprites (look for free game assets or examples)
+* "Today I Feel" -- social psychology references, expressions; neurodiverse art or jewelry design; pain scale; energy scale.
+* Comic art simple pose references and other basics of expressive character design: Scott McCloud, Making Comics. The redblobgames article points to McCloud directly as a source.
+* Dolling - kisekae (base doll and wardrobe; UI interaction?)
+* Picrew - avatar generator style, including backgrounds, overlays, UI interaction
+* Prior jam art -- the generative collectable card art
+* Master of Magic -- simple pixel art in a specific format for hero avatars
+* XKCD stick figures - for poses? for a style? are we going to have multiple styles with similar controls?
+* Molly Clare Wilson's Tooth People (a sketchnote technique, or simple presentation technique with identifiable people in a simple style)
+* Exocolonist memory cards
+
 ![[procjam-mood-notes.png]]
