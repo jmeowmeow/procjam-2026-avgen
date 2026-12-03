@@ -1,9 +1,8 @@
 name: Deploy Quartz site to GitHub Pages
 # derived from https://quartz.jzhao.xyz/github-action
 
-on:
-  workflow_dispatch:
- 
+on: [workflow_dispatch]
+
 permissions:
   contents: read
   pages: write
@@ -21,7 +20,8 @@ jobs:
         with:
           fetch-depth: 0 # the full history, for created and modified dates
       - uses: quartz-community/action@v1
-        with: directory: ./procjam-journal
+        with:
+          directory: ./procjam-journal
  
   deploy:
     needs: build
