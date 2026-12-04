@@ -12,4 +12,4 @@ embedded config in .github/workflows/deploy.yml:
 ```
 
 [[2026-12-03]] -- initial vault docs publish and slight tuning, adding index.md to the vault.
-[[2026-12-04]] -- publishing interactive pages from the vault, tuning needed for html (but not svg+js). Hunt the Wumpus in svg+js here: [jamwork/wumpus.svg](jamwork/wumpus.svg).
+[[2026-12-04]] -- publishing interactive pages from the vault, tuning needed for html (but not svg+js). Hunt the Wumpus in svg+js here: [jamwork/wumpus.svg](jamwork/wumpus.svg). It looks like the problem is SlugifyPath in the community utils package, fie on you, let's try ".htm".
