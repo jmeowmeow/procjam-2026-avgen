@@ -1,0 +1,256 @@
+
+<!-- saved from url=(0052)file:///home/jsmiller/projects/jshtml/juliazoom.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Interactive Julia Set</title>
+<script type="text/javascript">
+    
+var julia = {
+  cx: -1.0, 
+  cy: 0.0
+};
+
+var colorbands = [
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [255, 255, 255, 255],
+  [  0,   0,  64, 255],
+  [  0,  64,  64, 255],
+  [ 32,  32, 128, 255],
+  [ 64,  64, 192, 255],
+  [128, 128, 255, 255],
+  [ 64, 192, 192, 255],
+  [ 64, 255, 192, 255],
+  [128, 255, 255, 255],
+  [  0, 255, 255, 255],
+  [128, 255, 192, 255],
+  [128, 255, 128, 255],
+  [255, 128, 128, 255],
+  [255, 192, 128, 255],
+  [  0,   0,   0, 255]
+  ];
+
+var panzoom = {
+  panx: 0.0,
+  pany: 0.0,
+  zoom: 1.0
+};
+
+var maxiterations = 25;
+
+// Compute color band for Julia set
+
+function rgbJulia(x, y, cx, cy) {
+  var z = [x, y];
+  for (var j = 0; j < 25; j = j+1) {
+    z = [ (z[0]*z[0] - z[1]*z[1] + cx), (2*z[0]*z[1] + cy)];
+    if (z[0] > 4.0 || z[0] < -4.0 || z[1] > 4.0 || z[1] < -4.0) {
+      return colorbands[j];
+    }
+  }
+  return [0, 0, 0, 255];
+}
+
+// Compute color for Mandelbrot pixel (black == in set)
+function rgb(x, y) {
+  var z = [0.0, 0.0];
+  for (var j = 0; j < 25; j = j+1) {
+    z = [ (z[0]*z[0] - z[1]*z[1] + x), (2*z[0]*z[1] + y)];
+    if (z[0] > 4.0 || z[0] < -4.0 || z[1] > 4.0 || z[1] < -4.0) {
+      return [255, 255, 255, 255];
+    }
+  }
+  return [0, 0, 0, 255];
+}
+
+function drawjulia(canvas, cx, cy) {
+  var ctx = canvas.getContext('2d');
+  var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  var cdata = imageData.data;
+  var dx = (4.0 / canvas.width) / panzoom.zoom;
+  var dy = (-3.0 / canvas.height) / panzoom.zoom;
+  var x = (-2.0 / panzoom.zoom) + panzoom.panx;
+  var imagedepth = 4;
+  for (var w = 0; w < canvas.width; w = w + 1) {
+    var y = (1.5 / panzoom.zoom) + panzoom.pany;
+    for (var h = 0; h < canvas.height; h = h + 1) {
+      var pixel = rgbJulia(x, y, julia.cx, julia.cy);
+      var offset = imagedepth *((h * canvas.width) + w)
+      cdata[offset]     = pixel[0]; // red
+      cdata[offset + 1] = pixel[1]; // green
+      cdata[offset + 2] = pixel[2]; // blue
+      cdata[offset + 3] = pixel[3]; // alpha (0=transparent, 255=opaque)
+      y = y + dy;
+    }
+    x = x + dx;
+  }
+ctx.putImageData(imageData, 0, 0);
+}
+
+function drawmandelbrot(canvas) {
+  var ctx = canvas.getContext('2d');
+  var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  var cdata = imageData.data;
+  var dx = (4.0 / canvas.width);
+  var dy = (-3.0 / canvas.height);
+  var x = -2.0;
+  var imagedepth = 4;
+  for (var w = 0; w < canvas.width; w = w + 1) {
+    var y = 1.5;
+    for (var h = 0; h < canvas.height; h = h + 1) {
+      var pixel = rgb(x, y);
+      var offset = imagedepth *((h * canvas.width) + w)
+      cdata[offset]     = pixel[0]; // red
+      cdata[offset + 1] = pixel[1]; // green
+      cdata[offset + 2] = pixel[2]; // blue
+      cdata[offset + 3] = pixel[3]; // alpha (0=transparent, 255=opaque)
+      y = y + dy;
+    }
+    x = x + dx;
+  }
+ctx.putImageData(imageData, 0, 0);
+};
+
+function relxyFor(event, canvasname) {
+  var x = event.offsetX; // not layerX;
+  var y = event.offsetY; // not layerY;
+  var canvas = document.getElementById(canvasname);
+  var dx = (4.0 / canvas.width) / panzoom.zoom;
+  var dy = (-3.0 / canvas.height) / panzoom.zoom;
+  var relx = panzoom.panx + ((-2.0/panzoom.zoom) + x * dx);
+  var rely = panzoom.pany + (( 1.5/panzoom.zoom) + y * dy);
+  return {relx: relx, rely: rely};
+}
+
+function chooserxyFor(event, canvasname) {
+  // no pan and zoom on the chooser
+  var x = event.offsetX; // not layerX;
+  var y = event.offsetY; // not layerY;
+  var canvas = document.getElementById(canvasname);
+  var dx = (4.0 / canvas.width);
+  var dy = (-3.0 / canvas.height);
+  var relx = -2.0 + x * dx;
+  var rely =  1.5 + y * dy;
+  return {relx: relx, rely: rely};
+}
+
+function chooserpointFor(event) {
+  var peek = document.getElementById('chooserpeek');
+  relxy = chooserxyFor(event, 'mandelchooser');
+  var relx = relxy.relx.toPrecision(6);
+  var rely = relxy.rely.toPrecision(6);
+  peek.textContent = "x = "+relx+", y = "+rely;
+}
+
+function pointFor(event) {
+  var peek = document.getElementById('peek');
+  relxy = relxyFor(event, 'juliaview');
+  var relx = relxy.relx.toPrecision(6);
+  var rely = relxy.rely.toPrecision(6);
+  peek.textContent = "x = "+relx+", y = "+rely;
+}
+
+function render() {
+  var seedcanvas = document.getElementById('mandelchooser');
+  drawmandelbrot(seedcanvas);
+
+  var canvas = document.getElementById('juliaview');
+
+  var juliaeqn = document.getElementById('jeqn');
+  var jcx = julia.cx.toPrecision(6);
+  var jcy = julia.cy.toPrecision(6);
+  juliaeqn.innerHTML = "Julia equation: <b>z' = z<sup>2</sup> + "+jcx+" + i*" + jcy;
+
+  drawjulia(canvas, julia.cx, julia.cy);
+};
+
+function clickFor(event) {
+  relxy = relxyFor(event, 'juliaview');
+  panzoom.panx = relxy.relx;
+  panzoom.pany = relxy.rely;
+  // drawjulia(canvas, julia.cx, julia.cy);
+  render();
+};
+
+function clickSeedFor(event) {
+  relxy = chooserxyFor(event, 'mandelchooser');
+  julia.cx = relxy.relx;
+  julia.cy = relxy.rely;
+  render();
+}
+
+function resetView() {
+  panzoom = { zoom: 1.0, panx: 0.0, pany: 0.0 };
+  julia = { cx: 0, cy: 0 };
+  render();
+}
+
+function zoomin() {
+  panzoom.zoom = panzoom.zoom * 2.0;
+  render();
+}
+
+function zoomout() {
+  panzoom.zoom = panzoom.zoom * 0.5;
+  render();
+}
+
+function doOnLoad() {
+  panzoom = { zoom: 1.0, panx: 0.0, pany: 0.0 };
+  julia = { cx: -1.0, cy: 0 };
+  render();
+  var canvas = document.getElementById('juliaview');
+  canvas.addEventListener('mousemove', pointFor);
+  canvas.addEventListener('click', clickFor);
+  canvas.addEventListener('dblclick', zoomin);
+
+  var chooser = document.getElementById('mandelchooser');
+  chooser.addEventListener('click', clickSeedFor);
+  chooser.addEventListener('mousemove', chooserpointFor);
+};
+
+</script>
+</head>
+<body bgcolor="#ccc" onload="doOnLoad()">
+<h3>Interactive Julia Sets (JS/HTML Canvas)</h3>
+<table border="">
+<tbody><tr><td rowspan="2" width="640">
+Click the map on the right to choose a Julia set to show here.<br>
+Click to center on the cursor. Double-click to zoom in.<br>
+Use buttons under canvas to zoom in/out or reset view.<br>
+&nbsp;<br>
+<canvas id="juliaview" width="640" height="480">640x480 Canvas for rendering Julia Sets</canvas>
+</td>
+<td valign="top" width="320">
+Click on the small Mandelbrot image to set the 
+Julia set constant <b>c</b> in <b>z' = z<sup>2</sup> + c</b>.<br> 
+Black points give connected sets.<br>
+&nbsp;<br>
+<canvas id="mandelchooser" width="320" height="240">320x240 Canvas for choosing Julia Seed</canvas>
+<br>
+<div id="chooserpeek">x = -1.48750, y = 1.32500</div>
+</td></tr>
+<tr><td>
+<br>
+<div id="jeqn">Julia equation: <b>z' = z<sup>2</sup> + -0.750000 + i*-0.175000</b></div>
+<br>
+</td></tr>
+</tbody></table>
+<div id="peek">x = 1.13125, y = 0.825000</div>
+<button onclick="resetView()">Reset</button>
+<button onclick="zoomin()">zoom+</button>
+<button onclick="zoomout()">zoom-</button>
+<h5>Jeffrey S. Miller, May 2018, updated Oct 2023</h5>
+Thanks/Credit to JS and Canvas tutorials and docs on <a href="https://developer.mozilla.org/">https://developer.mozilla.org/</a>!
+
+
+
+</body></html>

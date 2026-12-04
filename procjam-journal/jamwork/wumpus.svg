@@ -1,0 +1,532 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<g id="arrow">
+  <line x1="10" y1="30" x2="80" y2="30"/>
+  <path stroke="none" d="
+    M 80,30
+    L 65,35
+    L 65,25
+    z
+  "/>
+  <path stroke-width="1.0" fill="none" d="
+    M  5,25
+    L 15,30
+    L  5,35
+    M 10,25
+    L 20,30
+    L 10,35
+    M 15,25
+    L 25,30
+    L 15,35
+    M 20,25
+    L 30,30
+    L 20,35
+  "/>
+</g>
+</defs>
+  <title>Hunt the Wumpus</title>
+<text id="banner" x="270" y="50" font-size="28">HUNT THE WUMPUS</text>
+<text id="notice" x="270" y="75" font-size="20">In the mysterious caves</text>
+<g id="gameboard" transform="scale(1.0)">
+  <path stroke-width="3.0" stroke="gray" fill="none" d="
+M 400.0,300.0
+L 400.0,450.0
+M 400.0,300.0
+L 270.1,225.0
+M 400.0,300.0
+L 529.9,225.0
+ "/>
+<g stroke="#999" stroke-width="1.0">
+  <line x1="349" y1="159" x2="451" y2="159"/>
+  <line x1="496" y1="415" x2="548" y2="326"/>
+  <line x1="252" y1="326" x2="304" y2="415"/>
+</g>
+<g stroke="#999" stroke-width="1.5">
+  <line x1="400" y1="450" x2="304" y2="415"/>
+  <line x1="400" y1="450" x2="496" y2="415"/>
+  <line x1="270.1" y1="225.0" x2="252" y2="326"/>
+  <line x1="270.1" y1="225.0" x2="349" y2="159.8"/>
+  <line x1="529.9" y1="225.0" x2="548" y2="326"/>
+  <line x1="529.9" y1="225.0" x2="451" y2="159.8"/>
+</g>
+<g stroke="black" fill="white" stroke-width="3.0">
+  <circle id="centerroom" r="50" cx="400.0" cy="300.0" onclick="Handle('centerroom')"/>
+  <circle id="leftroom" r="35" cx="270.1" cy="225.0" onmouseover="Highlight('leftroom')" onmouseout="Unhighlight('leftroom')" onclick="Handle('leftroom')"/>
+  <circle id="rightroom" r="35" cx="529.9" cy="225.0" onmouseover="Highlight('rightroom')" onmouseout="Unhighlight('rightroom')" onclick="Handle('rightroom')"/>
+  <circle id="behindroom" r="35" cx="400.0" cy="450.0" onmouseover="Highlight('behindroom')" onmouseout="Unhighlight('behindroom')" onclick="Handle('behindroom')"/>
+</g>
+<g id="roomlabels" stroke="none" fill="black" font-size="32" transform="translate(-8,10)">
+  <text id="centerlabel" x="400" y="300">1</text>
+  <text id="leftlabel"   x="270.1" y="225.0" onmouseover="Highlight('leftroom')" onmouseout="Unhighlight('leftroom')" onclick="Handle('leftroom')">2</text>
+  <text id="rightlabel"  x="529.9" y="225.0" onmouseover="Highlight('rightroom')" onmouseout="Unhighlight('rightroom')" onclick="Handle('rightroom')">5</text>
+  <text id="behindlabel" x="400" y="450"     onmouseover="Highlight('behindroom')" onmouseout="Unhighlight('behindroom')" onclick="Handle('behindroom')">8</text>
+</g>
+<g stroke="gray" fill="white" stroke-width="2.0">
+  <circle id="nnwroom" r="20" cx="349.0" cy="159.0" />
+  <circle id="nneroom" r="20" cx="451.0" cy="159.0" />
+  <circle id="swroom" r="20" cx="304" cy="415" />
+  <circle id="seroom" r="20" cx="496" cy="415" />
+  <circle id="westroom" r="20" cx="252" cy="326" />
+  <circle id="eastroom" r="20" cx="548" cy="326" />
+</g>
+<g stroke="none" fill="black" font-size="18" transform="translate(-4,5)">
+  <text id="nnwlabel" x="349.0" y="159.0">3</text>
+  <text id="nnelabel" x="451.0" y="159.0">4</text>
+  <text id="swlabel" x="304" y="415">9</text>
+  <text id="selabel" x="496" y="415">7</text>
+  <text id="westlabel" x="252" y="326">10</text>
+  <text id="eastlabel" x="548" y="326">6</text>
+</g>
+</g> <!-- gameboard -->
+<g stroke="none" fill="black" font-size="18">
+  <text id="desc0" x="304" y="520.0">You are in room 1.</text>
+  <text id="desc1" x="304" y="540.0">Tunnels lead to rooms 2 5 8.</text>
+  <text id="desc2" x="304" y="560.0"> </text>
+  <text id="desc3" x="304" y="580.0"> </text>
+  <text id="desc4" x="304" y="600.0"> </text>
+</g>
+<g id="arrows" stroke="black" fill="black" transform="translate(50, 400)" onmouseover="HighlightAll('arrow1')" onmouseout="UnhighlightAll('arrow1')" onclick="HandleShoot()">
+  <rect id="arrowpanel" x="0" y="0" height="180" width="80" stroke="none" fill="white" onmouseover="HighlightAll('arrow1')" onmouseout="UnhighlightAll('arrow1')" onclick="HandleShoot()" />
+  <use id="arrow1" xlink:href="#arrow" transform="translate(0, 0)" />
+  <use id="arrow2" xlink:href="#arrow" transform="translate(0, 30)"/>
+  <use id="arrow3" xlink:href="#arrow" transform="translate(0, 60)"/>
+  <use id="arrow4" xlink:href="#arrow" transform="translate(0, 90)"/>
+  <use id="arrow5" xlink:href="#arrow" transform="translate(0,120)"/>
+</g>
+<script>
+<![CDATA[
+var gameInProgress = true;
+var isShooting = false;
+var isShootingFromRoom = "0";
+var conns = [
+];
+conns["1"] = ["2", "5", "8"];
+conns["2"] = ["1", "10", "3"];
+conns["3"] = ["2", "12", "4"];
+conns["4"] = ["3", "14", "5"];
+conns["5"] = ["4", "6", "1"];
+conns["6"] = ["5", "15", "7"];
+conns["7"] = ["6", "17", "8"];
+conns["8"] = ["1", "7", "9"];
+conns["9"] = ["8", "18", "10"];
+conns["10"] = ["2", "9", "11"];
+conns["11"] = ["10", "19", "12"];
+conns["12"] = ["3", "11", "13"];
+conns["13"] = ["12", "20", "14"];
+conns["14"] = ["4", "13", "15"];
+conns["15"] = ["6", "14", "16"];
+conns["16"] = ["15", "20", "17"];
+conns["17"] = ["7", "16", "18"];
+conns["18"] = ["9", "17", "19"];
+conns["19"] = ["11", "18", "20"];
+conns["20"] = ["13", "19", "16"];
+
+var featureRoom = [
+];
+featureRoom["wumpus"] = "0";
+featureRoom["pit1"] = "0";
+featureRoom["pit2"] = "0";
+featureRoom["bat1"] = "0";
+featureRoom["bat2"] = "0";
+
+function announce(text) {
+  var n = document.getElementById("notice");
+  n.firstChild.data = text;
+}
+
+function shrinkBoard() {
+  var e = document.getElementById("gameboard");
+  e.setAttributeNS(null, "transform", "translate(300,200) scale(0.2)");
+}
+
+function unshrinkBoard() {
+  var e = document.getElementById("gameboard");
+  e.setAttributeNS(null, "transform", "scale(1.0)");
+}
+
+
+function Highlight(id) {
+  var e = document.getElementById(id);
+  e.setAttributeNS(null, "stroke", "#f00");
+}
+
+function Unhighlight(id) {
+  var e = document.getElementById(id);
+  e.setAttributeNS(null, "stroke", "#000");
+}
+
+function HighlightFill(id) {
+  var e = document.getElementById(id);
+  e.setAttributeNS(null, "fill", "#f00");
+}
+
+function UnhighlightFill(id) {
+  var e = document.getElementById(id);
+  e.setAttributeNS(null, "fill", "#000");
+}
+
+function HighlightAll(id) {
+  Highlight(id);
+  HighlightFill(id);
+}
+
+function UnhighlightAll(id) {
+  Unhighlight(id);
+  UnhighlightFill(id);
+}
+
+function drawLeftRightLabels(l, r, origin, dest) {
+  if (origin == conns[dest][0]) {
+    l.firstChild.data = conns[dest][1];
+    r.firstChild.data = conns[dest][2];
+  } else if (origin == conns[dest][1]) {
+    l.firstChild.data = conns[dest][2];
+    r.firstChild.data = conns[dest][0];
+  } else if (origin == conns[dest][2]) {
+    l.firstChild.data = conns[dest][0];
+    r.firstChild.data = conns[dest][1];
+  }
+  return;
+}
+
+function drawCenterLabels(origin, dest) {
+
+  var c = document.getElementById("centerlabel");
+  var b = document.getElementById("behindlabel");
+
+  c.firstChild.data = dest;
+  b.firstChild.data = origin;
+
+  var l = document.getElementById("leftlabel");
+  var r = document.getElementById("rightlabel");
+
+  drawLeftRightLabels(l,r,origin,dest);
+  var lAfter = l.firstChild.data;
+  var rAfter = r.firstChild.data;
+
+  var se = document.getElementById("selabel");
+  var sw = document.getElementById("swlabel");
+  drawLeftRightLabels(se,sw,dest,origin); // behind
+
+  var nne = document.getElementById("nnelabel");
+  var east = document.getElementById("eastlabel");
+  drawLeftRightLabels(nne, east, dest, rAfter); // right
+
+  var west = document.getElementById("westlabel");
+  var nnw = document.getElementById("nnwlabel");
+  drawLeftRightLabels(west, nnw, dest, lAfter); // left
+
+  return;
+}
+
+function describeRoom(destlabel) {
+  var descriptionLines = RoomDescription(destlabel);
+  var displayLine0 = document.getElementById("desc0");
+  var displayLine1 = document.getElementById("desc1");
+  var displayLine2 = document.getElementById("desc2");
+  var displayLine3 = document.getElementById("desc3");
+  var displayLine4 = document.getElementById("desc4");
+  displayLine0.firstChild.data = descriptionLines[0];
+  displayLine1.firstChild.data = descriptionLines[1];
+  displayLine2.firstChild.data = descriptionLines[2];
+  displayLine3.firstChild.data = descriptionLines[3];
+  displayLine4.firstChild.data = descriptionLines[4];
+  return;
+}
+
+function drawRoom(origin, destlabel) {
+  drawCenterLabels(origin, destlabel);
+  describeRoom(destlabel);
+  return;
+}
+
+function batSnatchFrom(room, whichBat, otherBat) {
+  
+  otherBatRoom = featureRoom[otherBat];
+
+  alert("ZAP -- SUPER BAT SNATCH! Elsewhereville for you!");
+
+  var newBatRoom = room;
+  for (newBatRoom = room; newBatRoom == room || newBatRoom == otherBatRoom; newBatRoom = randRoom()) {
+  }
+  featureRoom[whichBat] = newBatRoom;
+
+  var newPlayerRoom = room;
+  for (newPlayerRoom = room; newPlayerRoom == room || newPlayerRoom == newBatRoom; newPlayerRoom = randRoom()) {
+  }
+  batDropIn(newPlayerRoom); 
+}
+
+function stopGame(reason) {
+  announce(reason);
+  shrinkBoard();
+  gameInProgress = false;
+}
+
+function fallInPit() {
+  stopGame("YIIIIIEEEEE! Bottomless pit!");
+}
+
+function eatenByWumpus() {
+  stopGame("Tsk Tsk! Eaten by the Wumpus.");
+}
+
+function wakeWumpus(playerRoom) {
+  wumpusMove = Math.floor((Math.random() * 4) - 1);
+  if (wumpusMove >= 0) {
+    announce("The Wumpus moves.");
+    featureRoom["wumpus"] = conns[featureRoom["wumpus"]][wumpusMove];
+    describeRoom(playerRoom);
+  }
+  if (featureRoom["wumpus"] == playerRoom) {
+    eatenByWumpus();
+  }
+}
+
+function bumpWumpus(room) {
+  alert("You bumped the Wumpus!");
+  wakeWumpus(room);
+}
+
+function redrawRoom(room) {
+  var b = document.getElementById("behindlabel");
+  origin = b.firstChild.data;
+  drawRoom(origin, room);
+}
+
+function enterRoom(room) {
+  if (room == featureRoom["bat1"]){
+    batSnatchFrom(room, "bat1", "bat2");
+    return;
+  }
+  if (room == featureRoom["bat2"]) {
+    batSnatchFrom(room, "bat2", "bat1");
+    return;
+  }
+  if (room == featureRoom["pit1"] || room == featureRoom["pit2"]) {
+    fallInPit();
+    return;
+  }
+  if (room == featureRoom["wumpus"]) {
+    bumpWumpus(room);
+    redrawRoom(room);
+    return;
+  }
+}
+
+function moveTo(origin, destlabel) {
+  drawRoom(origin, destlabel);
+  enterRoom(destlabel);
+};
+
+function batDropIn(destlabel) {
+  var origin = conns[destlabel][0];
+  moveTo(origin, destlabel);
+};
+
+function shootTarget(targetRoom) {
+  var wumpusRoom = featureRoom["wumpus"];
+  if (targetRoom == wumpusRoom) {
+    stopGame("You shot the wumpus!");
+  } else {
+    stopShooting();
+    announce("");
+    DisappearArrow();
+    wakeWumpus(isShootingFromRoom);
+  }
+}
+function DisappearAll(id) {
+    var e = document.getElementById(id);
+    e.setAttributeNS(null, "fill", "#fff");
+    e.setAttributeNS(null, "stroke", "#fff");
+    e.setAttributeNS(null, "onmouseout", "DisappearAll('" + id + "')");
+}
+
+function DisappearArrow() {
+    var arrowIds = [ "arrow5", "arrow4", "arrow3", "arrow2", "arrow1" ];
+    for (var j = 0; j < arrowIds.length; j++) {
+      var arrowId = arrowIds[j];
+      var arrow = document.getElementById(arrowId);
+      if (arrow && arrow.getAttributeNS(null, "fill") != "#fff") {
+        DisappearAll(arrowId);
+        if (j == 4) {
+          var arrows = document.getElementById("arrows");
+          arrows.setAttributeNS(null, "onmouseover", "DisappearAll('arrow1')");
+          arrows.setAttributeNS(null, "onmouseout", "DisappearAll('arrow1')");
+          var arrowpanel = document.getElementById("arrowpanel");
+          arrowpanel.setAttributeNS(null, "onmouseover", "DisappearAll('arrow1')");
+          arrowpanel.setAttributeNS(null, "onmouseout", "DisappearAll('arrow1')");
+        }
+        return;
+      }
+    }
+}
+
+function FixArrowHighlight() {
+  var e = document.getElementById("arrow1");
+  e.setAttributeNS(null, "onmouseout", "HighlightAll('arrow1')");
+  var z = document.getElementById("arrows");
+  z.setAttributeNS(null, "onmouseout", "HighlightAll('arrow1')");
+  HighlightAll('arrow1');
+}
+
+function UnfixArrowHighlight() {
+  var e = document.getElementById("arrow1");
+  e.setAttributeNS(null, "onmouseout", "UnhighlightAll('arrow1')"); 
+  var z = document.getElementById("arrows");
+  z.setAttributeNS(null, "onmouseout", "UnhighlightAll('arrow1')"); 
+  UnhighlightAll('arrow1');
+}
+
+function startShooting() {
+  announce("Shooting an arrow...");
+  isShooting = true;
+  var c = document.getElementById("centerlabel");
+  isShootingFromRoom = c.firstChild.data;
+  FixArrowHighlight();
+}
+
+function stopShooting() {
+  isShooting = false;
+  UnfixArrowHighlight();
+}
+
+function shootTo(destLabel) {
+  var n = resolveRoomClick(destLabel);
+  if (n == null) {
+    announce("You decide not to shoot an arrow.");
+    stopShooting();
+  }
+  // initial version: we chose an adjacent room
+  shootTarget(n.firstChild.data);
+  return;
+}
+
+function handledRestart() {
+  if (!gameInProgress) {
+    restartGame();
+    return true;
+  } else {
+    return false;
+  }
+}
+
+function HandleShoot() {
+  if (handledRestart()) {
+    return;
+  }
+  if (!isShooting) {
+    startShooting();
+  } 
+}
+
+function resolveRoomClick(dest) {
+  var n = null;
+  if (dest == "leftroom" || dest == "leftlabel") {
+      n = document.getElementById("leftlabel");
+  } else if (dest == "rightroom" || dest == "rightlabel") {
+      n = document.getElementById("rightlabel");
+  } else if (dest == "behindroom" || dest == "behindlabel") {
+      n = document.getElementById("behindlabel");
+  } 
+  return n;
+}
+
+function restartGame() {
+    unshrinkBoard();
+    announce("Starting a new game!");
+    placeOriginal();
+}
+
+function Handle(destLabel) {
+  if (handledRestart()) {
+    return;
+  }
+  if (isShooting) {
+    shootTo(destLabel);
+    return;
+  }
+  announce("On the hunt!");
+  var c = document.getElementById("centerlabel");
+  var origin = c.firstChild.data;
+  var n = resolveRoomClick(destLabel);
+  if (n == null) {
+    return;
+  }
+  // we're moving
+  var newDestLabel = n.firstChild.data;
+  moveTo(origin, newDestLabel);
+  return;
+}
+
+function RoomDescription(num) {
+  var desc = [];
+  var c0 = conns[num][0];
+  var c1 = conns[num][1];
+  var c2 = conns[num][2];
+  var loc = "You are in room " + num + ".";
+  var con = "Tunnels lead to rooms " + c0 + " " + c1 + " " + c2 + ".";
+  desc[0] = loc;
+  desc[1] = con;
+  desc[2] = "";
+  desc[3] = "";
+  desc[4] = "";
+  var ndesc = 2;
+  var bat1 = featureRoom["bat1"];
+  var bat2 = featureRoom["bat2"];
+  if (bat1 == c0 || bat1 == c1 || bat1 == c2 ||  
+      bat2 == c0 || bat2 == c1 || bat2 == c2) {
+    desc[ndesc] = "Bats nearby!";
+    ndesc = ndesc + 1;
+  } else if (bat1 == num || bat2 == num) {
+    desc[ndesc] = "SUPER BATS!";
+    ndesc = ndesc + 1;
+  }
+  var pit1 = featureRoom["pit1"];
+  var pit2 = featureRoom["pit2"];
+  if (pit1 == c0 || pit1 == c1 || pit1 == c2 ||  
+      pit2 == c0 || pit2 == c1 || pit2 == c2) {
+    desc[ndesc] = "I feel a draft.";
+    ndesc = ndesc + 1;
+  } else if (pit1 == num || pit2 == num) {
+    desc[ndesc] = "BOTTOMLESS PIT!";
+    ndesc = ndesc + 1;
+  }
+  var wumpus = featureRoom["wumpus"];
+  if (wumpus == c0 || wumpus == c1 || wumpus == c2) {
+    desc[ndesc] = "I smell a wumpus!";
+    ndesc = ndesc + 1;
+  } else if (wumpus == num) {
+    desc[ndesc] = "THE WUMPUS IS HERE!";
+    ndesc = ndesc + 1;
+  }
+  return desc;
+}
+
+function shuffle(o) {
+    for (var j, x, i = o.length; i; j = Math.floor(Math.random() * i), x = o[--i], o[i] = o[j], o[j] = x);
+    return o;
+};
+
+function randRoom() {
+    return "" + Math.floor(1 + Math.random() * 20);
+};
+
+function placeOriginal() {
+  var rooms = ["2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"];
+  rooms = shuffle(rooms);
+  featureRoom["wumpus"] = rooms[0];
+  featureRoom["pit1"]   = rooms[1];
+  featureRoom["pit2"]   = rooms[2];
+  featureRoom["bat1"]   = rooms[3];
+  featureRoom["bat2"]   = rooms[4];
+
+  drawRoom("8", "1");
+  isShooting = false;
+  gameInProgress = true;
+};
+
+placeOriginal();
+]]>
+</script>
+</svg>
