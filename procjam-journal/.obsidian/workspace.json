@@ -25,12 +25,14 @@
             "id": "a0451b02ddd15f2c",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "procjam-mood-notes.png"
+                "file": "Quartz Publish.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "procjam-mood-notes"
+              "icon": "lucide-file",
+              "title": "Quartz Publish"
             }
           }
         ],
@@ -112,7 +114,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "procjam-mood-notes.png",
+                "file": "Quartz Publish.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -202,6 +204,8 @@
   },
   "active": "a0451b02ddd15f2c",
   "lastOpenFiles": [
+    "Resources.md",
+    "procjam-mood-notes.png",
     "ProcJam Journal.md",
     "Quartz Publish.md",
     "2026-12-03.md",
@@ -218,14 +222,12 @@
     "jamwork",
     "Moodboard.md",
     "template for daily note.md",
-    "Resources.md",
     "Kenney Avatar Mixer.md",
     "Examples.md",
     "2026-12-02.md",
     "2026-12-01.md",
     "ux-ref-kenney-av-mixer.png",
     "index.md",
-    "procjam-mood-notes.png",
     "imaya-zing-av-maker-delux.png"
   ]
 }

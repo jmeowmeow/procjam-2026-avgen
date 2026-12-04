@@ -1,5 +1,10 @@
 See also [[Examples]] relevant to avatar generation and UX.
 
+Resource links from [procjam.com](https://www.procjam.com/):
+* Art Packs: https://www.procjam.com/art/
+* Tutorials: https://www.procjam.com/tutorials/
+
+
 ----
 
 From ProcJam Discord, courtesy of tomnullpointer and redblobgames
