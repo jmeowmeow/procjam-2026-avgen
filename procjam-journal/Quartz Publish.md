@@ -1,0 +1,15 @@
+The Procjam 2026 repo uses Quartz Publish derived from [quartz.jzhao.xyz/github-action](https://quartz.jzhao.xyz/github-action) to generate a static GitHub Pages site from the Obsidian vault used during local development. 
+
+The jam output (interactive pages) is also intended to be part of the GitHub pages site, if practical.
+
+GitHub Pages Site: [procjam-2026-avgen](https://jmeowmeow.github.io/procjam-2026-avgen/)
+
+embedded config in .github/workflows/deploy.yml:
+``` yaml
+     - uses: quartz-community/action@v1  
+       with:  
+         directory: ./procjam-journal
+```
+
+[[2026-12-03]] -- initial vault docs publish and slight tuning, adding index.md to the vault.
+[[2026-12-04]] -- publishing interactive pages from the vault, tuning needed for html (but not svg+js). Hunt the Wumpus in svg+js here: [jamwork/wumpus.svg](jamwork/wumpus.svg).
