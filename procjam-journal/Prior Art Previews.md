@@ -16,3 +16,11 @@ html5+js
 Usual hosting site is http://aristobit.com:80/agile/planningpoker.html
 
 ![planningpoker-onepage](planningpoker-onepage.png)
+
+### Interactive Julia Set Explorer
+
+Usual hosting site is http://aristobit.com/misc/juliazoom.html .
+
+Preview shot is slightly doctored to highlight the mouse cursor pointing to the picker which dispatches which Julia set equation to use. Julia sets whose parameters are within the Mandelbrot fractal result in continuous Julia sets, while parameters outside the Mandelbrot set will result in discontinous Julia sets.
+
+![julia set explorer](juliaset-onepage.png)
