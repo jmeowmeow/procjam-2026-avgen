@@ -53,6 +53,7 @@ ProcJam 2026: Leap of Faith!
 	* [ ] Refine: add procgen / random stylings, for example, any asset might get a color or glitch filter. Palette morphing might count as this.
 	* [ ] Enrich: design random blessings or curses a la Runequest's geases and gifts, or Chaotic Features for Chaotic Creatures.
 	* [ ] Enrich: build out a character profile card like a collectable card game.
+* [ ] Cartoon generator, a nod to redblobgames, Scott McCloud's expressions, and my incomplete parametric cartoon generator **svgcats**. see pic in [[Examples]].
 * [ ] Random Attribute roller, each one rolling at a different speed, stop when ready.
 	* [ ] an homage to an old PC hack-n-slash game chargen
 * [ ] Chargen for something you like, combine with an avgen? like Diaspora, or like a simpler FATE game. Or maybe just a bunch-o-mooks generator.

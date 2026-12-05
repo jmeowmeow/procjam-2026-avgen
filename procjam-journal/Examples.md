@@ -18,3 +18,10 @@ From redblobgames:
 Kenney's online Avatar Mixer might be an example of related prior art for UI controls. https://kenney.itch.io/avatar-mixer .
 
 ![[ux-ref-kenney-av-mixer.png]]
+
+**svgcats** 
+my incomplete work in progress, trying to parameterize an SVG and twiddle the parameters.
+
+A nod also to redblobgames' face generator / expression generator.
+
+![[svg-cat-screenshot-as-jpg.jpg]]
