@@ -22,6 +22,7 @@ jobs:
       - uses: quartz-community/action@v1
         with:
           directory: ./procjam-journal
+          enableSPA: false
  
   deploy:
     needs: build
