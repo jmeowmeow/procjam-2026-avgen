@@ -12,4 +12,4 @@ embedded config in .github/workflows/deploy.yml:
 ```
 
 [[2026-12-03]] -- initial vault docs publish and slight tuning, adding index.md to the vault.
-[[2026-12-04]] -- publishing interactive pages from the vault, tuning needed for html (but not svg+js). Hunt the Wumpus in svg+js here: [jamwork/wumpus.svg](jamwork/wumpus.svg). It looks like the problem is SlugifyPath in the community utils package, fie on you, let's try ".htm".
+[[2026-12-04]] -- publishing interactive pages from the vault, tuning needed for html (but not svg+js). Hunt the Wumpus in svg+js here: [jamwork/wumpus.svg](jamwork/wumpus.svg). It looks like the problem is SlugifyPath in the community utils package, fie on you, let's try ".htm". This **sort-of** works, but the link dispatch within the Quartz static site is messy, and renders the page as if it were getting included in the site, with fonts, navigation scripts, etc. Performing a **reload** on the page in the browser gets the document context correct. Very strange. Anyway, for now it'll sort-of work. Maybe I should lean on the Quartz community for this.
