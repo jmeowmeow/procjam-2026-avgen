@@ -1,4 +1,4 @@
-name: Deploy Quartz site to GitHub Pages
+name: Deploy Quartz noSPA site to GitHub Pages
 # derived from https://quartz.jzhao.xyz/github-action
 
 on: [workflow_dispatch]
