@@ -1,0 +1,197 @@
+<html>
+<head>
+<title>Parametric cats</title>
+<script>
+function rename() {
+  let names = ['Sneezer', 'Wheezer', 'Teaser', 'Racer', 'Hunter', 'Snoozer', 'Leaper', 'Scratcher', 'Nipper', 'Ripper'];
+  return `${names[Math.trunc(Math.random()*10)]} the Cat`;
+}
+
+function refill() {
+  let fills = ['#fc7', '#fea', '#cff', '#fff', '#ffc', '#fcc', '#fa0', '#970'];
+  return fills[Math.trunc(Math.random()*8)];
+}
+
+function restroke() {
+  let strokes = ['#000', '#777', '#fff', '#733', '#337', '#737'];
+  return strokes[Math.trunc(Math.random()*6)];
+}
+
+const catfuncs = [
+() =>  {
+         document.getElementById("catname").innerHTML = rename(),
+         document.getElementById("catgroup").setAttribute("fill", refill());
+       },
+() =>  document.getElementById("eargroup").setAttribute("fill", refill()),
+() =>  {
+         document.getElementById("lefteye").setAttribute("fill", "inherit");
+         document.getElementById("righteye").setAttribute("fill","inherit");
+         document.getElementById("eyegroup").setAttribute("fill", refill());
+       },
+() =>  document.getElementById("lefteye").setAttribute("fill", refill()),
+() =>  document.getElementById("righteye").setAttribute("fill", refill()),
+() =>  document.getElementById("cheekgroup").setAttribute("fill", refill()),
+() =>  document.getElementById("peltgroup").setAttribute("stroke", restroke())
+];
+
+function recat() {
+  catfuncs[Math.trunc(Math.random()*7)]();
+}
+</script>
+</head>
+<body onload="window.setInterval(() => recat(), 700)">
+
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" height="540" width="320">
+
+<defs>
+
+</defs>
+
+<rect x="0" y="0" rx="20" ry="20" height="540" width="320" stroke="red" fill="#ccc"/>
+<text id="catname" x="110" y="50">Sneezer the Cat</text>
+<g id="catgroup" fill="#fc7">
+<!-- main cat profile -->
+<path fill="inherit"
+ stroke="none"
+ stroke-width="2.0"
+ d="M 30 500
+    C 35 350 37 170 50 140
+    C 100 110 120 105 160 100
+    C 200 105 220 110 270 140
+    C 283 170 285 350 290 500
+    z" />
+
+<ellipse cx="160" cy="150" rx="110" ry="50" stroke="none" fill="inherit" />
+
+<!-- cat ears profile -->
+<path fill="inherit"
+ stroke="none"
+ d="M 50 140
+    C 53 120 53 120 70 60
+    L 100 125
+    z" />
+<path fill="inherit"
+ stroke="none"
+ d="M 270 140
+    C 267 120 267 120 250 60
+    L 220 125
+    z" />
+</g>
+<!-- features inside cat profile -->
+<!-- cat ears infill within ear profile -->
+<g id="eargroup" fill="#fea" transform="translate(21,24) scale(0.7)">
+<path fill="inherit"
+ stroke="none"
+ d="M 50 140
+    C 53 120 53 120 70 60
+    L 100 125
+    z" />
+<g transform="translate(76,0)">
+<path fill="inherit"
+ stroke="none"
+ d="M 270 140
+    C 267 120 267 120 250 60
+    L 220 125
+    z" />
+</g>
+</g>
+
+<!-- left eye and right eye as filled circles -->
+<g id="eyegroup" fill="#fea" stroke="black" stroke-width="3.0">
+<circle id="lefteye" fill="inherit" stroke="inherit" stroke-width="inherit"
+  r="25" cx="115" cy="180"/>
+<circle id="righteye" fill="inherit" stroke="inherit" stroke-width="inherit"
+  r="25" cx="205" cy="180"/>
+</g>
+<!-- eye pupils -->
+<g id="pupilgroup">
+<circle fill="black" r="6" cx="120" cy="185"/>
+<circle fill="black" r="6" cx="200" cy="185"/>
+</g>
+
+<!-- cheeks as filled circles -->
+<g id="cheekgroup" fill="#cff" stroke="black" stroke-width="2.0">
+<circle fill="inherit" stroke="inherit" stroke-width="inherit"
+  r="10" cx="120" cy="220"/>
+<circle fill="inherit" stroke="inherit" stroke-width="inherit"
+  r="10" cx="200" cy="220"/>
+</g>
+
+<!-- nose triangle, upper lip, mouth -->
+<path fill="black" d="M 160 215 L 150 200 L 170 200 z" />
+<path fill="none" stroke="black" stroke-width="3.0" 
+ d="M 160 213
+    L 160 245
+    C 172 255 172 255 184 245
+    M 160 245
+    C 148 255 148 255 136 245
+    " />
+<!-- align whiskers on cheeks by matching path start with cx/cy -->
+<path stroke="black" stroke-width="2.0" fill="none"
+ d="M 230 220 m 0 5 l 25 5
+    M 230 220 m 2 0 l 25 0
+    M 230 220 m 0 -5 l 25 -5"
+/>
+<circle fill="black" r="2" cx="230" cy="225"/>
+<circle fill="black" r="2" cx="232" cy="220"/>
+<circle fill="black" r="2" cx="230" cy="215"/>
+<circle fill="black" r="2" cx="90" cy="225"/>
+<circle fill="black" r="2" cx="88" cy="220"/>
+<circle fill="black" r="2" cx="90" cy="215"/>
+<path stroke="black" stroke-width="2.0" fill="none"
+ d="M 90 220 m 0 5 l -25 5
+    M 90 220 m -2 0 l -25 0
+    M 90 220 m 0 -5 l -25 -5"
+/>
+<!-- strokes of pelt hair on chest, or put a tuxedo here -->
+<g id="peltgroup" stroke="black" stroke=width="2.5">
+<path stroke="inherit" stroke-width="inherit" fill="none"
+ d="M 160 285
+    l 0 35 m 0 -35
+    m -78 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35
+    M 160 285
+    m  78 0 l 5 35 m -5 -35 
+    m -20 0 l 5 35 m -5 -35
+    m -20 0 l 5 35 m -5 -35
+    m -20 0 l 5 35"
+/>
+
+<path stroke="inherit" stroke-width="inherit" fill="none"
+ d="M 160 350
+    l 0 35 m 0 -35
+    m -78 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35
+    M 160 350
+    m  78 0 l 5 35 m -5 -35 
+    m -20 0 l 5 35 m -5 -35
+    m -20 0 l 5 35 m -5 -35
+    m -20 0 l 5 35"
+/>
+
+<!-- tall cats get a third pelt stroke set -->
+
+<path stroke="inherit" stroke-width="inherit" fill="none"
+ d="M 160 415
+    l 0 35 m 0 -35
+    m -78 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35 m 5 -35 
+    m  20 0 l -5 35
+    M 160 415
+    m  78 0 l 5 35 m -5 -35 
+    m -20 0 l 5 35 m -5 -35
+    m -20 0 l 5 35 m -5 -35
+    m -20 0 l 5 35"
+/>
+
+</g>
+
+
+</svg>
+</body>
+</html>

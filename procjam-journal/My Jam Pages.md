@@ -9,7 +9,7 @@ I dropped a few one-page web toys in. The svg+js one works out of the box, the h
 * html table+js [Planning Poker](./jamwork/planningpoker.htm)
 * html canvas+js [Interactive Julia Set](./jamwork/juliaset.htm)
 
-[[Prior Art Previews]]
+[[Prior Art Previews]] shown as snapshots with the browser inspector open to a single source document.
 
 ## Tech Stack
 
