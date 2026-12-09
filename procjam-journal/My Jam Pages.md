@@ -1,7 +1,7 @@
 
 ### Launch Page
 
-Quartz is nice, but we may need a [Jam Pages Index Page](jamwork/index.htm) outside the SSG framing with Single Page Application link navigation dispatch. Update: I think this is now fixed with `enableSPA: false`, so the links below will work.
+Quartz is nice, but we may need a [Jam Pages Index Page](jamwork/index.htm) outside the SSG framing with Single Page Application link navigation dispatch. Update: I think this is now fixed with `enableSPA: false`, so the links in **Prior Art** and **Jam Pages** will work.
 
 ## Prior Art
 I dropped a few one-page web toys in. The svg+js one works out of the box, the html+js ones are fighting with the Quartz static site generation publishing and link-following logic, and may need a Ctrl-R/Cmd-R reload.
@@ -41,6 +41,15 @@ Here are my starting ideas, aimed at getting assets onboard.
 ## Jam Pages
 
 ProcJam 2026: Leap of Faith!
+
+### Links
+
+* Avatar or Face Placeholder: [shifty eyes](./jamwork/paramface.htm)
+* Procedural Cats Placeholder: [cartoon cat color changes](./jamwork/paramcats.htm)
+* Fingerwork: [midtone highlight shadow](./jamwork/tints.htm)
+
+
+### Plan Breakdown
 
 * [ ] Paperdoll overlay. Use HTML5 canvas to composite a set of clothes, features, accessories in the style of an avatar maker. Aim for a **set of assets in hand**, maybe embedded as data: resources, sprited images addressable as bits, or even loadable images (cf. the Exocolonist Memory Card Maker).
 	* [ ] Refine: improve the UI/UX for widgets/controls.

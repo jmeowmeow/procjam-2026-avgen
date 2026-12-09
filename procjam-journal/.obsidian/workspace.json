@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "My Jam Pages.md",
+                "file": "Palette Exploration.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "My Jam Pages"
+              "title": "Palette Exploration"
             }
           }
         ]
@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "0d6786a3e99bed87",
@@ -99,7 +100,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "My Jam Pages.md",
+                "file": "Palette Exploration.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -175,7 +176,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -190,14 +192,23 @@
   },
   "active": "9cc3eb044d6d68b6",
   "lastOpenFiles": [
+    "jamwork/tints.htm~",
+    "Palette Exploration.md",
+    "My Jam Pages.md",
+    "jamwork/4913",
+    "jamwork/index.htm~",
+    "Moodboard.md",
+    "index.md",
+    "jamwork/tints.htm",
+    "jamwork/tint-highlights.htm",
+    "2026-12-09.md",
+    "2026-12-08.md",
+    "2026-12-07.md",
     "cartoon-cats-transfer-embroidery.jpg",
     "jamwork/paramface.htm~",
-    "jamwork/index.htm~",
     "jamwork/paramcats.htm",
-    "2026-12-07.md",
     "Examples.md",
     "Resources.md",
-    "My Jam Pages.md",
     "jamwork/paramface.htm",
     "2026-12-06.md",
     "jamwork/cartoon-cats-transfer-embroidery.jpg",
@@ -212,13 +223,8 @@
     "Context.md",
     "2026-12-05.md~",
     "svg-cat-screenshot-as-jpg.jpg",
-    "Moodboard.md",
     "Prior Art Previews.md",
-    "jamwork/4913",
-    "jamwork/index.htm",
     "juliaset-onepage.png",
-    "jamwork/planningpoker.htm",
-    "jamwork/juliaset.htm",
     "procjam-mood-notes.png",
     "2026-12-03.md",
     "Journal.md",
@@ -228,8 +234,6 @@
     "template for daily note.md",
     "Kenney Avatar Mixer.md",
     "2026-12-02.md",
-    "2026-12-01.md",
-    "ux-ref-kenney-av-mixer.png",
-    "index.md"
+    "2026-12-01.md"
   ]
 }

@@ -23,5 +23,6 @@ Other references
 * XKCD stick figures - for poses? for a style? are we going to have multiple styles with similar controls?
 * Molly Clare Wilson's Tooth People (a sketchnote technique, or simple presentation technique with identifiable people in a simple style)
 * Exocolonist memory cards
+* Danc's SpaceCute assets and prototyping challenge. https://lostgarden.com/2007/03/31/spacecute-prototyping-challenge/ 
 
 ![[procjam-mood-notes.png]]

@@ -1,0 +1,88 @@
+<html>
+<head>
+<title>midtone highlight shadow</title>
+<script>
+// linear mix in RGB triplets
+function mixRGB(triple1, triple2) {
+  let mix = [triple1[0]+triple2[0]/2.0, triple1[1]+triple2[1]/2.0, triple1[2]+triple2[2]/2.0];
+  return mix;
+}
+
+function asRGBstr(rgbTripleArray) {
+  let r,g,b;
+  [r,g,b] = rgbTripleArray;
+  return `rgb(${Math.trunc(16.0*r)} ${Math.trunc(16.0*g)} ${Math.trunc(16.0*b)})`;
+}
+
+function midtoneToTriple(midtoneRGB, colorway) {
+  let midtone = asRGBstr(midtoneRGB);
+  let highlight = asRGBstr(mixRGB(midtoneRGB, colorway.bright));
+  let shadow = asRGBstr(mixRGB(midtoneRGB, colorway.dark));
+  return {midtone, highlight, shadow};
+}
+
+// 12.0, 0, 0 = #c00
+const midtones = [
+  [12.0, 0, 0],
+  [12.0, 12.0, 0],
+  [0, 12.0, 0],
+  [0, 12.0, 12.0],
+  [0, 0, 12.0],
+  [12.0, 0, 12.0]
+];
+
+const colorways = {
+  sunny:  { bright: [15.0, 12.0, 12.0], dark: [1.0, 1.0, 3.0] },
+  cloudy: { bright: [12.0, 12.0, 15.0], dark: [3.0, 1.0, 1.0] },
+  flat:   { bright: [15.0, 15.0, 15.0], dark: [1.0, 1.0, 1.0] }
+}
+
+function paint() {
+  // grab all the balls and paint them with highlight and shadow
+  let balls = document.getElementsByClassName("ball");
+  let nballs = balls.length;
+
+//let palette = midtoneToTriple([12.0,0.0,0.0], colorways.sunny);
+
+}
+</script>
+</head>
+<body onload="paint()">
+<h1>Tints, Midtone, Highlight, Shadow</h1>
+Fingerwork for ProcJam 2026
+<div width="50%">
+<svg viewbox="0 0 256 256">
+<defs>
+<g id="ball">
+<circle class="shadow" r="10" cx="0" cy="0"   fill="#229" stroke="none"/>
+<circle class="outline" r="10" cx="0" cy="0"   fill="none" stroke="#333" stroke-width="1.0"/>
+<circle class="midtone" r="9"  cx="-0.5" cy="-0.5" fill="inherit" stroke="none"/>
+<circle class="highlight" r="2"  cx="-4" cy="-4" fill="#77f" stroke="none"/>
+</g>
+</defs>
+<use class="ball" href="#ball" x="15" y="20" />
+<use class="ball" href="#ball" x="40" y="20" />
+<use class="ball" href="#ball" x="65" y="20" />
+<use class="ball" href="#ball" x="90" y="20" />
+<use class="ball" href="#ball" x="115" y="20" />
+<use class="ball" href="#ball" x="140" y="20" />
+
+<use class="ball" href="#ball" x="15" y="45" />
+<use class="ball" href="#ball" x="40" y="45" />
+<use class="ball" href="#ball" x="65" y="45" />
+<use class="ball" href="#ball" x="90" y="45" />
+<use class="ball" href="#ball" x="115" y="45" />
+<use class="ball" href="#ball" x="140" y="45" />
+
+<use class="ball" href="#ball" x="15" y="70" />
+<use class="ball" href="#ball" x="40" y="70" />
+<use class="ball" href="#ball" x="65" y="70" />
+<use class="ball" href="#ball" x="90" y="70" />
+<use class="ball" href="#ball" x="115" y="70" />
+<use class="ball" href="#ball" x="140" y="70" />
+
+</svg>
+</svg>
+</div>
+</body>
+</html>
