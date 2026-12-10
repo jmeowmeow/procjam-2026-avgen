@@ -50,39 +50,96 @@ function paint() {
 <body onload="paint()">
 <h1>Tints, Midtone, Highlight, Shadow</h1>
 Fingerwork for ProcJam 2026
+<div>
+</div>
+<hr/>
 <div width="50%">
-<svg viewbox="0 0 256 256">
+<p>
+First try: SVG+JS; JS can only see top-level DOM attributes and not traverse "use",
+though the SVG will re-render via use/inherit if an inherited attribute is changed.
+</p>
+<svg viewbox="0 0 256 128">
 <defs>
+<!-- ball: convenient for defining, inconvenient for manipulating the scene tree -->
 <g id="ball">
-<circle class="shadow" r="10" cx="0" cy="0"   fill="#229" stroke="none"/>
-<circle class="outline" r="10" cx="0" cy="0"   fill="none" stroke="#333" stroke-width="1.0"/>
-<circle class="midtone" r="9"  cx="-0.5" cy="-0.5" fill="inherit" stroke="none"/>
-<circle class="highlight" r="2"  cx="-4" cy="-4" fill="#77f" stroke="none"/>
+<circle id="zshadow"  r="10" cx="0" cy="0"   fill="inherit" stroke="none"/>
+<circle id="zmidtone" r="9.0"  cx="-0.75" cy="-0.75" fill="inherit" stroke="none"/>
+<circle id="zhilite"  r="2"  cx="-5" cy="-5" fill="inherit" stroke="none"/>
 </g>
 </defs>
-<use class="ball" href="#ball" x="15" y="20" />
-<use class="ball" href="#ball" x="40" y="20" />
-<use class="ball" href="#ball" x="65" y="20" />
-<use class="ball" href="#ball" x="90" y="20" />
-<use class="ball" href="#ball" x="115" y="20" />
-<use class="ball" href="#ball" x="140" y="20" />
+<g class="ball" transform="translate(15,20)">
+<use class="shadow" href="#zshadow"  fill="#229"  />
+<use class="midtone" href="#zmidtone" fill="#00c" />
+<use href="#zhilite"  fill="#99f"  />
+</g>
+<g class="ball" transform="translate(40,20)">
+<use class="shadow" href="#zshadow"  fill="#626"  />
+<use class="midtone" href="#zmidtone" fill="#c0c" />
+<use href="#zhilite"  fill="#f9f"  />
+</g>
+<g class="ball" transform="translate(65,20)">
+<use class="shadow" href="#zshadow"  fill="#922"  />
+<use class="midtone" href="#zmidtone" fill="#c00" />
+<use href="#zhilite"  fill="#f99"  />
+</g>
+<g class="ball" transform="translate(90,20)">
+<use class="shadow" href="#zshadow"  fill="#662"  />
+<use class="midtone" href="#zmidtone" fill="#cc0" />
+<use href="#zhilite"  fill="#ff9"  />
+</g>
+<g class="ball" transform="translate(115,20)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(140,20)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use href="#zhilite"  fill="#9ff"  />
+</g>
+<text x="155" y="25">Colorway 1</text>
 
-<use class="ball" href="#ball" x="15" y="45" />
-<use class="ball" href="#ball" x="40" y="45" />
-<use class="ball" href="#ball" x="65" y="45" />
-<use class="ball" href="#ball" x="90" y="45" />
-<use class="ball" href="#ball" x="115" y="45" />
-<use class="ball" href="#ball" x="140" y="45" />
+<use class="ball" href="#ball" fill="#00c" x="15" y="45" />
+<use class="ball" href="#ball" fill="#00c" x="40" y="45" />
+<use class="ball" href="#ball" fill="#00c" x="65" y="45" />
+<use class="ball" href="#ball" fill="#00c" x="90" y="45" />
+<use class="ball" href="#ball" fill="#00c" x="115" y="45" />
+<use class="ball" href="#ball" fill="#00c" x="140" y="45" />
+<text x="155" y="50">Colorway 2</text>
 
-<use class="ball" href="#ball" x="15" y="70" />
-<use class="ball" href="#ball" x="40" y="70" />
-<use class="ball" href="#ball" x="65" y="70" />
-<use class="ball" href="#ball" x="90" y="70" />
-<use class="ball" href="#ball" x="115" y="70" />
-<use class="ball" href="#ball" x="140" y="70" />
+<use class="ball" href="#ball" fill="#00c" x="15" y="70" />
+<use class="ball" href="#ball" fill="#00c" x="40" y="70" />
+<use class="ball" href="#ball" fill="#00c" x="65" y="70" />
+<use class="ball" href="#ball" fill="#00c" x="90" y="70" />
+<use class="ball" href="#ball" fill="#00c" x="115" y="70" />
+<use class="ball" href="#ball" fill="#00c" x="140" y="70" />
+<text x="155" y="75">Colorway 3</text>
 
 </svg>
-</svg>
+</div>
+<hr/>
+<div>
+Second try if needed: each sample will be generated into an HTML span element.<br/>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
+<span class="sample">innerHTML</span>
 </div>
 </body>
 </html>
