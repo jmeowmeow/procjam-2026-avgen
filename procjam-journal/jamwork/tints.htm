@@ -4,7 +4,7 @@
 <script>
 // linear mix in RGB triplets
 function mixRGB(triple1, triple2) {
-  let mix = [triple1[0]+triple2[0]/2.0, triple1[1]+triple2[1]/2.0, triple1[2]+triple2[2]/2.0];
+  let mix = [(triple1[0]+triple2[0])/2.0, (triple1[1]+triple2[1])/2.0, (triple1[2]+triple2[2])/2.0];
   return mix;
 }
 
@@ -21,20 +21,74 @@ function midtoneToTriple(midtoneRGB, colorway) {
   return {midtone, highlight, shadow};
 }
 
+// HSL / RGB conversion from Maciej Ciemborowicz on GitHub
+
+/*
+ * Converts an HUE to r, g or b.
+ * returns float in the set [0, 1].
+ */
+function hue2rgb(p, q, t) {
+
+  if (t < 0) {
+    t += 1;
+    }
+  if (t > 1) {
+    t -= 1;
+    }
+  if (t < 1./6) {
+    return p + (q - p) * 6 * t;
+    }
+  if (t < 1./2) {
+    return q;
+    }
+  if (t < 2./3) {
+    return p + (q - p) * (2./3 - t) * 6;
+    }
+
+  return p;
+
+}
+
+function hslToRgb(fourBitTriplet) {
+  const fourBitMax = 15;
+  [h, s, l] = fourBitTriplet
+  result = {};
+  if(0 == s) {
+    result.r = result.g = result.b = l * fourBitMax; // achromatic (white/gray/black)
+  } else {
+    let q, p;
+    q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    p = 2 * l - q;
+    result.r = hue2rgb(p, q, h + 1./3) * fourBitMax;
+    result.g = hue2rgb(p, q, h) * fourBitMax;
+    result.b = hue2rgb(p, q, h - 1./3) * fourBitMax;
+  }
+  return [result.r, result.g, result.b];
+}
+
 // 12.0, 0, 0 = #c00 -- starting with 8-bit rgb color defs
-const midtones = [
-  [12.0, 0, 0],
-  [12.0, 12.0, 0],
-  [0, 12.0, 0],
-  [0, 12.0, 12.0],
-  [0, 0, 12.0],
-  [12.0, 0, 12.0]
+const midtonesRGB = [
+  [14.0, 0, 0],
+  [14.0, 14.0, 0],
+  [0, 14.0, 0],
+  [0, 14.0, 14.0],
+  [0, 0, 14.0],
+  [14.0, 0, 14.0]
 ];
 
+const midtonesHSL = [
+  hslToRgb([0.0/6.0, 1.0, 0.5]),
+  hslToRgb([1.0/6.0, 1.0, 0.5]),
+  hslToRgb([2.0/6.0, 1.0, 0.5]),
+  hslToRgb([3.0/6.0, 1.0, 0.5]),
+  hslToRgb([4.0/6.0, 1.0, 0.5]),
+  hslToRgb([5.0/6.0, 1.0, 0.5])
+  ]
+
 const colorways = {
-  sunny:  { bright: [15.0, 12.0, 10.0], dark: [1.0, 1.0, 3.0] },
-  cloudy: { bright: [10.0, 12.0, 15.0], dark: [3.0, 1.0, 1.0] },
-  flat:   { bright: [15.0, 15.0, 15.0], dark: [1.0, 1.0, 1.0] }
+  sunny:  { bright: [16.0, 14.0, 14.0], dark: [5.0, 5.0, 7.0] },
+  cloudy: { bright: [14.0, 14.0, 16.0], dark: [7.0, 5.0, 5.0] },
+  flat:   { bright: [16.0, 16.0, 16.0], dark: [5.0, 5.0, 5.0] }
 }
 
 function paintTheRow(samples, tints, colorway) {
@@ -49,7 +103,6 @@ function paintTheRow(samples, tints, colorway) {
     mid.setAttribute("fill", tones.midtone);
     hi.setAttribute("fill", tones.highlight);
   }
-
 }
 
 function paint() {
@@ -65,19 +118,36 @@ function paint() {
   //  let first = balls[0];
   //  first.children => HTMLCollection(3) [use.shadow, use.midtone, use.hilite]
 
-  let tints = midtones; // red yellow green cyan blue magenta
+  let tints = midtonesRGB; // red yellow green cyan blue magenta
 
   row1 = balls.slice(0,6);
   row2 = balls.slice(6,12);
-  row3 = balls.slice(12);
+  row3 = balls.slice(12,18);
 
   paintTheRow(row1, tints, colorways.sunny);
   paintTheRow(row2, tints, colorways.cloudy);
   paintTheRow(row3, tints, colorways.flat);
-}
+
+  tints = midtonesHSL; // defined in HSL and projected to RGB, a little lighter?
+  row4 = balls.slice(18,24);
+  row5 = balls.slice(24,30);
+  row6 = balls.slice(30,36);
+
+  paintTheRow(row4, tints, colorways.sunny);
+  paintTheRow(row5, tints, colorways.cloudy);
+  paintTheRow(row6, tints, colorways.flat);
+
+  }
+
+  function waitThenPaint() {
+    setTimeout(() => {
+      paint();
+      document.getElementById("process").innerHTML = 'Done painting. <a href="tints.htm">Reload</a>.';
+      }, 1000);
+  }
 </script>
 </head>
-<body onload="paint()">
+<body onload="waitThenPaint()">
 <h1>Tints, Midtone, Highlight, Shadow</h1>
 Fingerwork for ProcJam 2026
 <div>
@@ -85,16 +155,20 @@ Fingerwork for ProcJam 2026
 <hr/>
 <div width="50%">
 <p>
-First try: SVG+JS; JS can only see top-level DOM attributes and not traverse "use",
-though the SVG will re-render via use/inherit if an inherited attribute is changed.
+SVG vector images, painted via setAttribute("fill", color) using SVG nodes exposed at the document model's top level.
+</p><p>
+Structure inside an SVG "use" node is not visible in the DOM. Changing inherited attributes will re-render any components.
+</p><p>
+The highlight is a mix with near-white, with "sunny" more red, and "cloudy" more blue.
 </p>
-<svg viewbox="0 0 256 128">
+<p id="process"><b>Waiting a second before painting...</b></p>
+<svg viewbox="0 0 256 256">
 <defs>
 <!-- ball: convenient for defining, inconvenient for manipulating the scene tree -->
 <g id="ball">
 <circle id="zshadow"  r="10" cx="0" cy="0"   fill="inherit" stroke="none"/>
-<circle id="zmidtone" r="9.0"  cx="-0.75" cy="-0.75" fill="inherit" stroke="none"/>
-<circle id="zhilite"  r="2"  cx="-5" cy="-5" fill="inherit" stroke="none"/>
+<circle id="zmidtone" r="9.5"  cx="-0.424" cy="-0.565" fill="inherit" stroke="none"/>
+<circle id="zhilite"  r="2"  cx="-4.24" cy="-5.65" fill="inherit" stroke="none"/>
 </g>
 </defs>
 <g class="ball" transform="translate(15,20)">
@@ -114,7 +188,7 @@ though the SVG will re-render via use/inherit if an inherited attribute is chang
 </g>
 <g class="ball" transform="translate(90,20)">
 <use class="shadow" href="#zshadow"  fill="#662"  />
-<use class="midtone" href="#zmidtone" fill="#cc0" />
+<use class="midtone" href="#zmidtone" fill="hsl(from yellow h s l)" />
 <use class="hilite" href="#zhilite"  fill="#ff9"  />
 </g>
 <g class="ball" transform="translate(115,20)">
@@ -127,7 +201,7 @@ though the SVG will re-render via use/inherit if an inherited attribute is chang
 <use class="midtone" href="#zmidtone" fill="#0cc" />
 <use class="hilite" href="#zhilite"  fill="#9ff"  />
 </g>
-<text x="155" y="25">Colorway 1</text>
+<text x="155" y="25">Sunny RGB</text>
 
 <g class="ball" transform="translate(15,45)">
 <use class="shadow" href="#zshadow"  fill="#266"  />
@@ -159,7 +233,7 @@ though the SVG will re-render via use/inherit if an inherited attribute is chang
 <use class="midtone" href="#zmidtone" fill="#0cc" />
 <use class="hilite" href="#zhilite"  fill="#9ff"  />
 </g>
-<text x="155" y="50">Colorway 2</text>
+<text x="155" y="50">Cloudy RGB</text>
 
 <g class="ball" transform="translate(15,70)">
 <use class="shadow" href="#zshadow"  fill="#292"  />
@@ -191,33 +265,106 @@ though the SVG will re-render via use/inherit if an inherited attribute is chang
 <use class="midtone" href="#zmidtone" fill="#0c0" />
 <use class="hilite" href="#zhilite"  fill="#9f9"  />
 </g>
-<text x="155" y="75">Colorway 3</text>
+<text x="155" y="75">Flat RGB</text>
 
+<g transform="translate(0, 80)">
+<g class="ball" transform="translate(15,20)">
+<use class="shadow" href="#zshadow"  fill="#229"  />
+<use class="midtone" href="#zmidtone" fill="#00c" />
+<use class="hilite" href="#zhilite"  fill="#99f"  />
+</g>
+<g class="ball" transform="translate(40,20)">
+<use class="shadow" href="#zshadow"  fill="#626"  />
+<use class="midtone" href="#zmidtone" fill="#c0c" />
+<use class="hilite" href="#zhilite"  fill="#f9f"  />
+</g>
+<g class="ball" transform="translate(65,20)">
+<use class="shadow" href="#zshadow"  fill="#922"  />
+<use class="midtone" href="#zmidtone" fill="#c00" />
+<use class="hilite" href="#zhilite"  fill="#f99"  />
+</g>
+<g class="ball" transform="translate(90,20)">
+<use class="shadow" href="#zshadow"  fill="#662"  />
+<use class="midtone" href="#zmidtone" fill="hsl(from yellow h s l)" />
+<use class="hilite" href="#zhilite"  fill="#ff9"  />
+</g>
+<g class="ball" transform="translate(115,20)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(140,20)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<text x="155" y="25">Sunny HSL</text>
+
+<g class="ball" transform="translate(15,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(40,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(65,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(90,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(115,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(140,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<text x="155" y="50">Cloudy HSL</text>
+
+<g class="ball" transform="translate(15,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(40,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(65,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(90,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(115,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(140,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<text x="155" y="75">Flat HSL</text>
+</g>
 </svg>
-</div>
-<hr/>
-<div>
-Second try if needed: each sample will be generated into an HTML span element.<br/>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
-<span class="sample">innerHTML</span>
 </div>
 </body>
 </html>
