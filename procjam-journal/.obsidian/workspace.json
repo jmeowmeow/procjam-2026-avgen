@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Moodboard.md",
+                "file": "2026-12-10.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Moodboard"
+              "title": "2026-12-10"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Moodboard.md",
+                "file": "2026-12-10.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -191,33 +191,36 @@
   },
   "active": "9cc3eb044d6d68b6",
   "lastOpenFiles": [
-    "2026-12-10.md",
     "Palette Exploration.md",
     "jamwork/tints.htm~",
-    "My Jam Pages.md",
     "jamwork/4913",
-    "jamwork/index.htm~",
-    "Moodboard.md",
-    "index.md",
-    "jamwork/tints.htm",
-    "jamwork/tint-highlights.htm",
+    "2026-12-10.md",
     "2026-12-09.md",
     "2026-12-08.md",
     "2026-12-07.md",
+    "2026-12-06.md",
+    "2026-12-05.md",
+    "2026-12-04.md",
+    "2026-12-03.md",
+    "2026-12-02.md",
+    "2026-12-01.md",
+    "Moodboard.md",
+    "My Jam Pages.md",
+    "jamwork/index.htm~",
+    "index.md",
+    "jamwork/tints.htm",
+    "jamwork/tint-highlights.htm",
     "cartoon-cats-transfer-embroidery.jpg",
     "jamwork/paramface.htm~",
     "jamwork/paramcats.htm",
     "Examples.md",
     "Resources.md",
     "jamwork/paramface.htm",
-    "2026-12-06.md",
     "jamwork/cartoon-cats-transfer-embroidery.jpg",
     "jamwork/Unconfirmed 773967.crdownload",
     "Quartz Publish.md",
     "jamwork/wumpus.svg",
-    "2026-12-05.md",
     "ProcJam Journal.md",
-    "2026-12-04.md",
     "pixiereport-set-2-sprites.png",
     "planningpoker-onepage.png",
     "Context.md",
@@ -226,14 +229,11 @@
     "Prior Art Previews.md",
     "juliaset-onepage.png",
     "procjam-mood-notes.png",
-    "2026-12-03.md",
     "Journal.md",
     "johannahelena-rpg-avatar.png",
     "jamwork/planningpoker.html.md",
     "wumpus-onepage.png",
     "template for daily note.md",
-    "Kenney Avatar Mixer.md",
-    "2026-12-02.md",
-    "2026-12-01.md"
+    "Kenney Avatar Mixer.md"
   ]
 }

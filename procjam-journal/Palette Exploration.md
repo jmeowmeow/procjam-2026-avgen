@@ -13,8 +13,8 @@ Reference links:
 		- [ ] consider a non-svg second version
 	- [x] Create a sample image, maybe a sphere with spot highlight and crescent shadow.
 	- [x] Create a list of saturated rgb midtones, say six or eight tints. "HSV primaries as RGB", ROYGBIV, maybe even an UNSATURATED midtone so we see the mixing of the illumination and counter-illumination?
-	- [ ] For each saturated midtone, generate via mixing with reddish or bluish light (sunny, cloudy), or reddish or bluish dark (cloudy, sunny).
-	- [ ] Render the generated samples.
+	- [x] For each saturated midtone, **generate via mixing** with reddish or bluish light (sunny, cloudy), or reddish or bluish dark (cloudy, sunny).
+	- [x] Render the generated samples.
 - [ ] Extensions
 	- [ ] hover or click to inspect the sample tint values
 	- [ ] controls for the rgb of the highlight or shadow

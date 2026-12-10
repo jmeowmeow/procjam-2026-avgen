@@ -21,7 +21,7 @@ function midtoneToTriple(midtoneRGB, colorway) {
   return {midtone, highlight, shadow};
 }
 
-// 12.0, 0, 0 = #c00
+// 12.0, 0, 0 = #c00 -- starting with 8-bit rgb color defs
 const midtones = [
   [12.0, 0, 0],
   [12.0, 12.0, 0],
@@ -32,18 +32,48 @@ const midtones = [
 ];
 
 const colorways = {
-  sunny:  { bright: [15.0, 12.0, 12.0], dark: [1.0, 1.0, 3.0] },
-  cloudy: { bright: [12.0, 12.0, 15.0], dark: [3.0, 1.0, 1.0] },
+  sunny:  { bright: [15.0, 12.0, 10.0], dark: [1.0, 1.0, 3.0] },
+  cloudy: { bright: [10.0, 12.0, 15.0], dark: [3.0, 1.0, 1.0] },
   flat:   { bright: [15.0, 15.0, 15.0], dark: [1.0, 1.0, 1.0] }
+}
+
+function paintTheRow(samples, tints, colorway) {
+  // for each tint, paint the children of each item
+  // in a sample according to the given colorway
+  for (let i=0; i<samples.length; i++) {
+    sample = samples[i];
+    tint   = tints[i];
+    [shade, mid, hi] = sample.children;
+    tones = midtoneToTriple(tint, colorway);
+    shade.setAttribute("fill", tones.shadow);
+    mid.setAttribute("fill", tones.midtone);
+    hi.setAttribute("fill", tones.highlight);
+  }
+
 }
 
 function paint() {
   // grab all the balls and paint them with highlight and shadow
-  let balls = document.getElementsByClassName("ball");
-  let nballs = balls.length;
+  // we can use the doc order of the components...
+  let shadow = document.getElementsByClassName("shadow");
+  let midtone = document.getElementsByClassName("midtone");
+  let hilite = document.getElementsByClassName("hilite");
 
-//let palette = midtoneToTriple([12.0,0.0,0.0], colorways.sunny);
+  // or can we navigate into the DOM child nodes of each ball?
+  let balls = Array.from(document.getElementsByClassName("ball"));
+  // yes!
+  //  let first = balls[0];
+  //  first.children => HTMLCollection(3) [use.shadow, use.midtone, use.hilite]
 
+  let tints = midtones; // red yellow green cyan blue magenta
+
+  row1 = balls.slice(0,6);
+  row2 = balls.slice(6,12);
+  row3 = balls.slice(12);
+
+  paintTheRow(row1, tints, colorways.sunny);
+  paintTheRow(row2, tints, colorways.cloudy);
+  paintTheRow(row3, tints, colorways.flat);
 }
 </script>
 </head>
@@ -70,49 +100,97 @@ though the SVG will re-render via use/inherit if an inherited attribute is chang
 <g class="ball" transform="translate(15,20)">
 <use class="shadow" href="#zshadow"  fill="#229"  />
 <use class="midtone" href="#zmidtone" fill="#00c" />
-<use href="#zhilite"  fill="#99f"  />
+<use class="hilite" href="#zhilite"  fill="#99f"  />
 </g>
 <g class="ball" transform="translate(40,20)">
 <use class="shadow" href="#zshadow"  fill="#626"  />
 <use class="midtone" href="#zmidtone" fill="#c0c" />
-<use href="#zhilite"  fill="#f9f"  />
+<use class="hilite" href="#zhilite"  fill="#f9f"  />
 </g>
 <g class="ball" transform="translate(65,20)">
 <use class="shadow" href="#zshadow"  fill="#922"  />
 <use class="midtone" href="#zmidtone" fill="#c00" />
-<use href="#zhilite"  fill="#f99"  />
+<use class="hilite" href="#zhilite"  fill="#f99"  />
 </g>
 <g class="ball" transform="translate(90,20)">
 <use class="shadow" href="#zshadow"  fill="#662"  />
 <use class="midtone" href="#zmidtone" fill="#cc0" />
-<use href="#zhilite"  fill="#ff9"  />
+<use class="hilite" href="#zhilite"  fill="#ff9"  />
 </g>
 <g class="ball" transform="translate(115,20)">
 <use class="shadow" href="#zshadow"  fill="#292"  />
 <use class="midtone" href="#zmidtone" fill="#0c0" />
-<use href="#zhilite"  fill="#9f9"  />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
 </g>
 <g class="ball" transform="translate(140,20)">
 <use class="shadow" href="#zshadow"  fill="#266"  />
 <use class="midtone" href="#zmidtone" fill="#0cc" />
-<use href="#zhilite"  fill="#9ff"  />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
 </g>
 <text x="155" y="25">Colorway 1</text>
 
-<use class="ball" href="#ball" fill="#00c" x="15" y="45" />
-<use class="ball" href="#ball" fill="#00c" x="40" y="45" />
-<use class="ball" href="#ball" fill="#00c" x="65" y="45" />
-<use class="ball" href="#ball" fill="#00c" x="90" y="45" />
-<use class="ball" href="#ball" fill="#00c" x="115" y="45" />
-<use class="ball" href="#ball" fill="#00c" x="140" y="45" />
+<g class="ball" transform="translate(15,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(40,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(65,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(90,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(115,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
+<g class="ball" transform="translate(140,45)">
+<use class="shadow" href="#zshadow"  fill="#266"  />
+<use class="midtone" href="#zmidtone" fill="#0cc" />
+<use class="hilite" href="#zhilite"  fill="#9ff"  />
+</g>
 <text x="155" y="50">Colorway 2</text>
 
-<use class="ball" href="#ball" fill="#00c" x="15" y="70" />
-<use class="ball" href="#ball" fill="#00c" x="40" y="70" />
-<use class="ball" href="#ball" fill="#00c" x="65" y="70" />
-<use class="ball" href="#ball" fill="#00c" x="90" y="70" />
-<use class="ball" href="#ball" fill="#00c" x="115" y="70" />
-<use class="ball" href="#ball" fill="#00c" x="140" y="70" />
+<g class="ball" transform="translate(15,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(40,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(65,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(90,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(115,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
+<g class="ball" transform="translate(140,70)">
+<use class="shadow" href="#zshadow"  fill="#292"  />
+<use class="midtone" href="#zmidtone" fill="#0c0" />
+<use class="hilite" href="#zhilite"  fill="#9f9"  />
+</g>
 <text x="155" y="75">Colorway 3</text>
 
 </svg>
