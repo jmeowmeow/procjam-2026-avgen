@@ -48,7 +48,7 @@
   <form>
   <fieldset onchange="settab(event)">
     <button type="button" onclick="handleclick(event)" value="quilt" name="hserfeR">Refresh</button>
-    <input type="radio" name="whichtab" value="quilt" />
+    <input type="radio" name="whichtab" value="quilt" checked />
     <label for="kraken">Quilt</label>
 
     <input type="radio" name="whichtab" value="dolls" />
@@ -68,61 +68,58 @@
   <div id="quilttab1" style="display: block">
   Here is a placeholder for a generated doll quilt.
   <div>
-  <svg>
+  <svg viewbox="0 0 300 200">
   <defs>
   <g id="bkgd" fill="inherit">
-    <rect x="10" y="0" width="20" height="40" fill="inherit" />
+    <rect x="0" y="0" width="50" height="90" fill="inherit" stroke="black" stroke-width="0.5" />
+    <rect x="10" y="0" width="30" height="90" fill="#ffa"  stroke="black" stroke-width="0.5"  />
+    <path d="M 0 90 L 10 80 L 40 80 L 50 90 z" fill="#777" stroke="black" stroke-width="0.5" />
   </g>
-  <g id="doll" transform="translate(20,30)" fill="inherit">
-  <circle cx="0" cy="-21" r="7" fill="inherit" />
-  <g id="head" fill="#faa">
-    <rect x="-2" y="-20" width="4" height="7" fill="inherit" />
-    <circle cx="0" cy="-20" r="5" fill="inherit" />
-    <circle cx="-2" cy="-20" r="1" fill="black" />
-    <circle cx="2"  cy="-20" r="1" fill="black" />
+  <g id="doll" transform="scale(2.0),translate(2.5,0)" fill="inherit">
+  <circle id="hood" cx="10" cy="9" r="7" opacity="0.5" fill="inherit" />
+  <circle id="hair" cx="10" cy="10" r="6.5" stroke="white" stroke-width="0.5" fill="black" />
+  <g id="headandfeet" fill="#faa">
+    <rect x="8.5" y="10" width="3" height="7" fill="inherit" />
+    <circle cx="10" cy="10" r="4.5" fill="inherit" />
+    <circle cx="8"  cy="10" r="0.75" fill="black" />
+    <path d="M 7 10 L 9 10" stroke-width="0.5" stroke="black" />
+    <circle cx="12" cy="10" r="0.75" fill="black" />
+    <path d="M 11 10 L 13 10" stroke-width="0.5" stroke="black" />
+    <path d="M  9 30 L  9 45 L  4 45 L  4 44 L  7 42 L  7 30 z" fill="inherit"/>
+    <path d="M 11 30 L 11 45 L 16 45 L 16 44 L 13 42 L 13 30 z" fill="inherit"/>
   </g>
-  <path d="M -4 -13 L 4 -13 L 10 10 L -10 10 z" stroke="black" fill="inherit" />
+  <path id="dress" d="M  6 17 L 14 17 L 20 38 L 0 38 z" stroke="black" stroke-width="0.5" fill="inherit" />
+  <g id="arms" fill="#faa">
+    <path d="M  6 17 L  8 17 L  7 24 L  1 30 L  0 29 L  5 24  6 17" fill="inherit" />
+    <path d="M 14 17 L 12 17 L 13 24 L 19 30 L 20 29 L 15 24 14 17" fill="inherit" />
+  </g>
   </g>
   </defs>
   <use href="#bkgd" x="0" y="0" fill="cyan"/>
   <use href="#doll" x="0" y="0" fill="red"/>
-  <use href="#bkgd" x="25" y="0" fill="magenta"/>
-  <use href="#doll" x="25" y="0" fill="green"/>
-  <use href="#bkgd" x="50" y="0" fill="yellow"/>
-  <use href="#doll" x="50" y="0" fill="blue"/>
-  <use href="#bkgd" x="75" y="0" fill="cyan"/>
-  <use href="#doll" x="75" y="0" fill="red"/>
-  <use href="#bkgd" x="100" y="0" fill="magenta"/>
-  <use href="#doll" x="100" y="0" fill="green"/>
-  <use href="#bkgd" x="125" y="0" fill="yellow"/>
-  <use href="#doll" x="125" y="0" fill="blue"/>
+  <use href="#bkgd" x="50" y="0" fill="magenta"/>
+  <use href="#doll" x="50" y="0" fill="green"/>
+  <use href="#bkgd" x="100" y="0" fill="yellow"/>
+  <use href="#doll" x="100" y="0" fill="blue"/>
+  <use href="#bkgd" x="150" y="0" fill="cyan"/>
+  <use href="#doll" x="150" y="0" fill="red"/>
+  <use href="#bkgd" x="200" y="0" fill="magenta"/>
+  <use href="#doll" x="200" y="0" fill="green"/>
+  <use href="#bkgd" x="250" y="0" fill="yellow"/>
+  <use href="#doll" x="250" y="0" fill="blue"/>
 
-  <g transform="translate(-25, 0)">
-  <use href="#bkgd" x="25" y="50"
- fill="magenta"/>
-  <use href="#doll" x="25" y="50"
- fill="green"/>
-  <use href="#bkgd" x="50" y="50"
- fill="yellow"/>
-  <use href="#doll" x="50" y="50"
- fill="blue"/>
-  <use href="#bkgd" x="75" y="50"
- fill="cyan"/>
-  <use href="#doll" x="75" y="50"
- fill="red"/>
-  <use href="#bkgd" x="100" y="50"
- fill="magenta"/>
-  <use href="#doll" x="100" y="50"
- fill="green"/>
-  <use href="#bkgd" x="125" y="50"
- fill="yellow"/>
-  <use href="#doll" x="125" y="50"
- fill="blue"/>
-  <use href="#bkgd" x="150" y="50"
- fill="cyan"/>
-  <use href="#doll" x="150" y="50"
- fill="red"/>
-  </g>
+  <use href="#bkgd" x="0" y="100" fill="magenta"/>
+  <use href="#doll" x="0" y="100" fill="green"/>
+  <use href="#bkgd" x="50" y="100" fill="yellow"/>
+  <use href="#doll" x="50" y="100" fill="blue"/>
+  <use href="#bkgd" x="100" y="100" fill="cyan"/>
+  <use href="#doll" x="100" y="100" fill="red"/>
+  <use href="#bkgd" x="150" y="100" fill="magenta"/>
+  <use href="#doll" x="150" y="100" fill="green"/>
+  <use href="#bkgd" x="200" y="100" fill="yellow"/>
+  <use href="#doll" x="200" y="100" fill="blue"/>
+  <use href="#bkgd" x="250" y="100" fill="cyan"/>
+  <use href="#doll" x="250" y="100" fill="red"/>
 
   </svg>
   </div>
