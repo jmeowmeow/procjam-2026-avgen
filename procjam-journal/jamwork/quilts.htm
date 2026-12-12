@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProcJam 2026 Quilts</title>
+    <script>
+    var whichquilt = "quilt1";
+    function handleclick(e) {
+      // procgen here
+      settab(e);
+    }
+    function settab(e) {
+      let tabname = e.target.value;
+      let dollquilt = document.getElementById("quilttab1");
+      let catsquilt = document.getElementById("quilttab2");
+      let dolledit = document.getElementById("dollstab");
+      let catsedit = document.getElementById("catstab");
+      dolledit.setAttribute("style","display: none");
+      catsedit.setAttribute("style","display: none");
+      if ("dolls" == tabname) {
+        dolledit.setAttribute("style","display: block");
+        dollquilt.setAttribute("style","display: block");
+        catsquilt.setAttribute("style","display: none");
+	whichquilt="quilt1";
+      } else if ("cats" == tabname) {
+        catsedit.setAttribute("style","display: block");
+        dollquilt.setAttribute("style","display: none");
+        catsquilt.setAttribute("style","display: block");
+	whichquilt="quilt2";
+      } else if ("quilt" == tabname && "quilt1" == whichquilt) {
+        dollquilt.setAttribute("style","display: block");
+        catsquilt.setAttribute("style","display: none");
+      } else if ("quilt" == tabname && "quilt2" == whichquilt) {
+        dollquilt.setAttribute("style","display: none");
+        catsquilt.setAttribute("style","display: block");
+      } else {
+        // pass
+      }
+    }
+    function doquilt() {
+    // pass
+    }
+    </script>
+  </head>
+  <body onload="doquilt()">
+  <div id="selector">
+  <form>
+  <fieldset onchange="settab(event)">
+    <button type="button" onclick="handleclick(event)" value="quilt" name="hserfeR">Refresh</button>
+    <input type="radio" name="whichtab" value="quilt" />
+    <label for="kraken">Quilt</label>
+
+    <input type="radio" name="whichtab" value="dolls" />
+    <label for="sasquatch">Doll Params</label>
+
+    <input type="radio" name="whichtab" value="cats" />
+    <label for="mothman">Cat Params</label>
+  </fieldset>
+  </form>
+  </div>
+  <div id="dollstab" style="display: none">
+  dolls param choices
+  </div>
+  <div id="catstab" style="display: none">
+  cats param choices
+  </div>
+  <div id="quilttab1" style="display: block">
+  Here is a placeholder for a generated doll quilt.
+  <div>
+  <svg>
+  <defs>
+  <g id="bkgd" fill="inherit">
+    <rect x="10" y="0" width="20" height="40" fill="inherit" />
+  </g>
+  <g id="doll" transform="translate(20,30)" fill="inherit">
+  <circle cx="0" cy="-21" r="7" fill="inherit" />
+  <g id="head" fill="#faa">
+    <rect x="-2" y="-20" width="4" height="7" fill="inherit" />
+    <circle cx="0" cy="-20" r="5" fill="inherit" />
+    <circle cx="-2" cy="-20" r="1" fill="black" />
+    <circle cx="2"  cy="-20" r="1" fill="black" />
+  </g>
+  <path d="M -4 -13 L 4 -13 L 10 10 L -10 10 z" stroke="black" fill="inherit" />
+  </g>
+  </defs>
+  <use href="#bkgd" x="0" y="0" fill="cyan"/>
+  <use href="#doll" x="0" y="0" fill="red"/>
+  <use href="#bkgd" x="25" y="0" fill="magenta"/>
+  <use href="#doll" x="25" y="0" fill="green"/>
+  <use href="#bkgd" x="50" y="0" fill="yellow"/>
+  <use href="#doll" x="50" y="0" fill="blue"/>
+  <use href="#bkgd" x="75" y="0" fill="cyan"/>
+  <use href="#doll" x="75" y="0" fill="red"/>
+  <use href="#bkgd" x="100" y="0" fill="magenta"/>
+  <use href="#doll" x="100" y="0" fill="green"/>
+  <use href="#bkgd" x="125" y="0" fill="yellow"/>
+  <use href="#doll" x="125" y="0" fill="blue"/>
+
+  <g transform="translate(-25, 0)">
+  <use href="#bkgd" x="25" y="50"
+ fill="magenta"/>
+  <use href="#doll" x="25" y="50"
+ fill="green"/>
+  <use href="#bkgd" x="50" y="50"
+ fill="yellow"/>
+  <use href="#doll" x="50" y="50"
+ fill="blue"/>
+  <use href="#bkgd" x="75" y="50"
+ fill="cyan"/>
+  <use href="#doll" x="75" y="50"
+ fill="red"/>
+  <use href="#bkgd" x="100" y="50"
+ fill="magenta"/>
+  <use href="#doll" x="100" y="50"
+ fill="green"/>
+  <use href="#bkgd" x="125" y="50"
+ fill="yellow"/>
+  <use href="#doll" x="125" y="50"
+ fill="blue"/>
+  <use href="#bkgd" x="150" y="50"
+ fill="cyan"/>
+  <use href="#doll" x="150" y="50"
+ fill="red"/>
+  </g>
+
+  </svg>
+  </div>
+  </div>
+  <div id="quilttab2" style="display: none">
+  Here is a placeholder for a generated cats quilt.
+  <br />
+  <img width="64" src="./cat-placeholder.svg" />
+  <img width="64" src="./cat-placeholder.svg" />
+  <img width="64" src="./cat-placeholder.svg" />
+  <img width="64" src="./cat-placeholder.svg" />
+  <br />
+  <img width="64" src="./cat-placeholder.svg" />
+  <img width="64" src="./cat-placeholder.svg" />
+  <img width="64" src="./cat-placeholder.svg" />
+  <img width="64" src="./cat-placeholder.svg" />
+  </div>
+  </body>
+</html>

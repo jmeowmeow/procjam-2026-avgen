@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Palette Exploration.md",
+                "file": "Summer Girl.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Palette Exploration"
+              "title": "Summer Girl"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Palette Exploration.md",
+                "file": "Summer Girl.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -191,8 +191,15 @@
   },
   "active": "9cc3eb044d6d68b6",
   "lastOpenFiles": [
-    "My Jam Pages.md",
+    "jamwork/index.htm~",
+    "jamwork/cat-placeholder.svg",
+    "jamwork/quilts.htm",
+    "Summer Girl Cri du Coeur.md",
+    "akiko-yoshimizu-summer-girl.jpg",
+    "2026-12-11.md",
+    "Summer Girl.md",
     "Palette Exploration.md",
+    "My Jam Pages.md",
     "tints-midtone-hilite-shade.png",
     "Resources.md",
     "2026-12-10.md",
@@ -208,7 +215,6 @@
     "2026-12-02.md",
     "2026-12-01.md",
     "Moodboard.md",
-    "jamwork/index.htm~",
     "index.md",
     "jamwork/tints.htm",
     "jamwork/tint-highlights.htm",
@@ -225,15 +231,10 @@
     "pixiereport-set-2-sprites.png",
     "planningpoker-onepage.png",
     "Context.md",
-    "2026-12-05.md~",
     "svg-cat-screenshot-as-jpg.jpg",
     "Prior Art Previews.md",
     "juliaset-onepage.png",
-    "procjam-mood-notes.png",
     "Journal.md",
-    "johannahelena-rpg-avatar.png",
-    "jamwork/planningpoker.html.md",
-    "template for daily note.md",
-    "Kenney Avatar Mixer.md"
+    "jamwork/planningpoker.html.md"
   ]
 }
