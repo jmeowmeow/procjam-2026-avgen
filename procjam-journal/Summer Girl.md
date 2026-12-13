@@ -23,6 +23,7 @@ A procedurally generated quilt of "Summer Girl" tiles.
 Do I want to sketch this up in Inkscape or just text-edit and refresh until satisfied?
 * Summer Girl Template Block (vary details and fabrics)
 	* ![[summer-girl-pattern.png]]
+	* Variations on the basic design, including forward and backward facing. See [[Summer Girl Variations]].
 ### Breakdown
 
 - [ ] Procgen Quilt needs
@@ -34,12 +35,13 @@ Do I want to sketch this up in Inkscape or just text-edit and refresh until sati
 		- [ ] Each quilt random colorway, each tile random in limits; and
 			- [ ] Each tile feeds something to one another to distinguish them, so...
 			- [ ] Each tile needs some params that settle somehow, to define them, 
-		- [ ] This is do-able as a matrix or tree **without rendering** so maybe separate this part.
+		- [ ] Procgen to descriptions is do-able as a table, log, matrix or tree **without rendering** so maybe separate this part.
 	- [ ] Procgen Tiles need
 		- [ ] The parts for compositing, of which
 			- [ ] each part has a set of fill values (skin)
 			- [ ] there's a main palette and a contrast palette
 		- [ ] Parameters which fully define a tile in isolation
+			- [ ] Doll is front facing or turned away; different styles.
 			- [ ] skin color
 			- [ ] arm pose
 			- [ ] leg pose
