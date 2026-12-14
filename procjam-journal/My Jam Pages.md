@@ -47,6 +47,7 @@ ProcJam 2026: Leap of Faith!
 * Avatar or Face Placeholder: [shifty eyes](./jamwork/paramface.htm)
 * Procedural Cats Placeholder: [cartoon cat color changes](./jamwork/paramcats.htm)
 * Fingerwork: [midtone highlight shadow](./jamwork/tints.htm)
+* Quilt Blocks for [[Summer Girl]]: [quilt placeholder](./jamwork/quilts.htm) and [doll box panels](./jamwork/doll-box-panels.htm)
 
 
 ### Plan Breakdown

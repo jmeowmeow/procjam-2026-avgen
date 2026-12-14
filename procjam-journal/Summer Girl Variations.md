@@ -15,7 +15,7 @@ The ten models above show variations in these ways:
 	* The handbag is of varying colors and shapes. The handbag may have a shoulder strap or short handles. A short handle is anchored to one hand. A shoulderbag may center on a hip. It may conceal a hand or may be under a hand and arm.
 * Back Facing
 	* A back facing doll has varying hair styles. A braid or ponytail may drape in front of the shoulder or behind the shoulder.
-	* A back facing doll has a bag slung over her back.
+	* A back facing doll has a bag slung over her back, from one shoulder to the same hip.
 	* A back facing doll has a simple one-piece dress.
 	* A back facing doll has simple shoe heels of some tint.
 	* A back facing doll has a single arm position, shoulders to elbows visible, with forearms hidden.
