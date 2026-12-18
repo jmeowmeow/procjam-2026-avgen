@@ -20,3 +20,9 @@ The ten models above show variations in these ways:
 	* A back facing doll has simple shoe heels of some tint.
 	* A back facing doll has a single arm position, shoulders to elbows visible, with forearms hidden.
 	* A back facing doll has a single leg and foot position, parallel and close together.
+
+```tracery
+a list
+another list
+another list
+```

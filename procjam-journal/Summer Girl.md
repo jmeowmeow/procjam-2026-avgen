@@ -1,4 +1,4 @@
-
+![[summer-girl-hand-preview.png]]
 # Summer Girl Project
 
 ## Credit
@@ -24,6 +24,7 @@ Do I want to sketch this up in Inkscape or just text-edit and refresh until sati
 * Summer Girl Template Block (vary details and fabrics)
 	* ![[summer-girl-pattern.png]]
 	* Variations on the basic design, including forward and backward facing. See [[Summer Girl Variations]].
+	* A preview using Tracery, [[Summer Girl Tracery Variations]]
 ### Breakdown
 
 - [ ] Procgen Quilt needs
@@ -41,13 +42,13 @@ Do I want to sketch this up in Inkscape or just text-edit and refresh until sati
 			- [ ] each part has a set of fill values (skin)
 			- [ ] there's a main palette and a contrast palette
 		- [ ] Parameters which fully define a tile in isolation
-			- [ ] Doll is front facing or turned away; different styles.
-			- [ ] skin color
+			- [x] Doll is front facing or turned away; different styles.
+			- [x] skin color
 			- [ ] arm pose
 			- [ ] leg pose
 			- [ ] dress style
 			- [ ] palette for clothes, shoes, accessories, straps and hair bows.
-			- [ ] bag style and color (or none)
+			- [x] bag style and color (or none)
 			- [ ] accessories: hat, dog/cat/bird, etc.
 
 
