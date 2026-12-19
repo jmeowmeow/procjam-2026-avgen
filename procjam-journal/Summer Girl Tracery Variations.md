@@ -1,5 +1,7 @@
 See [[Summer Girl]], [[Summer Girl Variations]].
 
+An update in [[Summer Girl Tracery Both Sides]]
+
 Using the online Tracery grammar editor and previewer at https://tracery.io/editor/ , I created a description for the rear-facing dolls and hand-rendered one from one of the book models in [[Summer Girl Variations]], substituting the cropped diamond shaped bag, and using a paint program for the coloring.
 
 ![[summer-girl-tracery-preview.png]]
