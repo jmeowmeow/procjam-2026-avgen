@@ -25,6 +25,7 @@ Do I want to sketch this up in Inkscape or just text-edit and refresh until sati
 	* ![[summer-girl-pattern.png]]
 	* Variations on the basic design, including forward and backward facing. See [[Summer Girl Variations]].
 	* A preview using Tracery, [[Summer Girl Tracery Variations]]
+	* Measurements from the template, slightly fudged. [[Summer Girl Dimensions]].
 ### Breakdown
 
 - [ ] Procgen Quilt needs
