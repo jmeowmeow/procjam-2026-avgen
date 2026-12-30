@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" height="600" width="300">
+<!-- Summer Girl template, after Aikiko Yoshimitsu, Kawaii Applique Quilts -->
+
+<defs>
+ <linearGradient id="messyfill" x1="0" x2="1.0" y1="0" y2="1.0">
+ <stop offset="0" stop-color="magenta" />
+ <stop offset="0.05" stop-color="blue" />
+ <stop offset="0.10" stop-color="magenta" />
+ <stop offset="0.15" stop-color="blue" />
+ <stop offset="0.20" stop-color="magenta" />
+ <stop offset="0.25" stop-color="blue" />
+ <stop offset="0.30" stop-color="magenta" />
+ <stop offset="0.35" stop-color="blue" />
+ <stop offset="0.40" stop-color="magenta" />
+ <stop offset="0.45" stop-color="blue" />
+ <stop offset="0.50" stop-color="magenta" />
+ <stop offset="0.55" stop-color="blue" />
+ <stop offset="0.60" stop-color="magenta" />
+ <stop offset="0.65" stop-color="blue" />
+ <stop offset="0.70" stop-color="magenta" />
+ <stop offset="0.75" stop-color="blue" />
+ <stop offset="0.80" stop-color="magenta" />
+ <stop offset="0.85" stop-color="blue" />
+ <stop offset="0.90" stop-color="magenta" />
+ <stop offset="0.95" stop-color="blue" />
+ <stop offset="1.0" stop-color="magenta" />
+ </linearGradient>
+
+ <clipPath id="trim-to-view">
+  <rect x="0" y="0" width="300" height="600" />
+ </clipPath>
+ <g id="backpanel">
+    <rect x="60" y="0" width="180" height="540" stroke="inherit" fill="inherit" /> 
+ </g>
+ <g id="sidepanels">
+    <path d="M 0 0 L 60 0 L 60 540 L 0 600 L 0 0 z" stroke="inherit" fill="inherit" /> 
+    <path d="M 240 0 L 300 0 L 300 600 L 240 540 L 240 0 z" stroke="inherit" fill="inherit" /> 
+ </g>
+ <g id="footpanel">
+    <path d="M 0 600 L 300 600 L 240 540 L 60 540 L 0 600 z" stroke="inherit" fill="inherit" /> 
+ </g>
+</defs>
+<!-- spinning background to detect missing fill -->
+<g clip-path="url(#trim-to-view)">
+<rect x="-200" y="-300" width="700" height="1200" fill="url(#messyfill)"> 
+    <animateTransform
+      attributeName="transform"
+      begin="0s"
+      dur="20s"
+      type="rotate"
+      from="0 150 300"
+      to="360 150 300"
+      repeatCount="indefinite" />
+</rect>
+</g>
+<g stroke="black">
+<use href="#backpanel" fill="#cc0" />
+<use href="#sidepanels" fill="#dd3" />
+<use href="#footpanel" fill="#c9f" />
+</g>
+</svg>
