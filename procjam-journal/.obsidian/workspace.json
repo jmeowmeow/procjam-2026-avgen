@@ -11,14 +11,12 @@
             "id": "9cc3eb044d6d68b6",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Summer Girl Dimensions.md",
-                "mode": "source",
-                "source": false
+                "file": "jamwork/summergirl/doll1.svg"
               },
-              "icon": "lucide-file",
-              "title": "Summer Girl Dimensions"
+              "icon": "lucide-image",
+              "title": "doll1"
             }
           }
         ]
@@ -99,7 +97,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Summer Girl Dimensions.md",
+                "file": "jamwork/summergirl/doll1.svg",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -191,9 +189,10 @@
   },
   "active": "9cc3eb044d6d68b6",
   "lastOpenFiles": [
+    "My Jam Pages.md",
+    "Summer Girl Dimensions.md",
     "jamwork/summergirl/doll1.svg~",
     "2026-12-29.md",
-    "Summer Girl Dimensions.md",
     "jamwork/summergirl/doll1.svg",
     "jamwork/summergirl/cat-placeholder.svg",
     "jamwork/summergirl",
@@ -205,7 +204,6 @@
     "Journal.md",
     "Summer Girl Tracery Variations.md",
     "Summer Girl Cri du Coeur.md",
-    "My Jam Pages.md",
     "Moodboard.md",
     "jamwork/wumpus.svg",
     "2026-12-04.md",
