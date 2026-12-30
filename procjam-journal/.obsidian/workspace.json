@@ -11,12 +11,14 @@
             "id": "9cc3eb044d6d68b6",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "jamwork/summergirl/doll1.svg"
+                "file": "Summer Girl Dimensions.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "doll1"
+              "icon": "lucide-file",
+              "title": "Summer Girl Dimensions"
             }
           }
         ]
@@ -97,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "jamwork/summergirl/doll1.svg",
+                "file": "Summer Girl Dimensions.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -168,8 +170,7 @@
               "title": "Outline"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "horizontal",
@@ -189,23 +190,28 @@
   },
   "active": "9cc3eb044d6d68b6",
   "lastOpenFiles": [
-    "My Jam Pages.md",
-    "Summer Girl Dimensions.md",
-    "jamwork/summergirl/doll1.svg~",
     "2026-12-29.md",
     "jamwork/summergirl/doll1.svg",
+    "summer-girl-template-snapshot-20261229.png",
+    "Summer Girl Dimensions.md",
+    "jamwork/summergirl/doll1.svg~",
+    "akiko-yoshimizu-summer-girl.jpg",
+    "jamwork/summergirl/4913",
+    "jamwork/cat-placeholder.svg",
+    "svg-cat-screenshot-as-jpg.jpg",
+    "jamwork/wumpus.svg",
+    "summer-girl-dimensions.png",
+    "My Jam Pages.md",
     "jamwork/summergirl/cat-placeholder.svg",
     "jamwork/summergirl",
     "2026-12-25.md",
     "Summer Girl.md",
     "Summer Girl Variations.md",
-    "summer-girl-dimensions.png",
     "2026-12-22.md",
     "Journal.md",
     "Summer Girl Tracery Variations.md",
     "Summer Girl Cri du Coeur.md",
     "Moodboard.md",
-    "jamwork/wumpus.svg",
     "2026-12-04.md",
     "Resources.md",
     "2026-12-03.md",
@@ -217,22 +223,17 @@
     "2026-12-19.md",
     "2026-12-17.md",
     "summer-girl-hand-preview.png",
-    "svg-cat-screenshot-as-jpg.jpg",
     "summer-girl-pattern.png",
-    "summer-girl-models.jpg",
-    "summer-girl-tracery-preview.png",
     "Palette Exploration.md",
     "2026-12-14.md",
     "jamwork/doll-box-panels.htm~",
     "jamwork/doll-box-panels.htm",
     "jamwork/box-panels.htm",
     "jamwork/index.htm~",
-    "jamwork/cat-placeholder.svg",
     "jamwork/quilts.htm",
     "2026-12-11.md",
     "2026-12-10.md",
     "jamwork/tints.htm~",
-    "jamwork/4913",
-    "jamwork/tints.htm"
+    "jamwork/4913"
   ]
 }

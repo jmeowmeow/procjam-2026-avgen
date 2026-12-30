@@ -41,6 +41,37 @@
  <g id="footpanel">
     <path d="M 0 600 L 300 600 L 240 540 L 60 540 L 0 600 z" stroke="inherit" fill="inherit" /> 
  </g>
+ <g id="head">
+   <rect   x="141" y="60" width="18" height="80" fill="inherit" />
+   <circle r="54" cx="150" cy="60" fill="inherit"/>
+ </g>
+ <g id="legs">
+   <rect   x="118.5" y="400" width="27" height="160" fill="inherit" />
+   <rect   x="154.5" y="400" width="27" height="160" fill="inherit" />
+   <circle r="13.5" cx="132" cy="560" fill="inherit" />
+   <circle r="13.5" cx="168" cy="560" fill="inherit" />
+   <rect   x="118.5" y="500" width="27" height="60" fill="inherit" stroke="none" />
+   <rect   x="154.5" y="500" width="27" height="60" fill="inherit" stroke="none" />
+ </g>
+ <g id="bodice">
+ <path d="M 100 210 L 100 145 C 150 126 150 126 200 145 L 200 210 L 100 210 z" fill="inherit" />
+ </g>
+ <g id="skirt">
+ <path d="M 100 210 L 200 210 L 290 400 L 150 450 L 10 400 L 100 210 z" fill="inherit" />
+ </g>
+ <g id="arms">
+  
+   <!-- extended arm -->
+   <path   d="M 89 145 L 111 145 C 106 175 106 175 118 305 L 102 305 C 85 170 85 170 89 145 z" fill="inherit" stroke="inherit" />
+   <circle r="11.0" cx="100" cy="145" fill="inherit" />
+   <circle r="8.0" cx="110" cy="305" fill="inherit" />
+   <path   d="M 89 145 L 111 145 C 106 175 106 175 118 305 L 102 305 C 85 170 85 170 89 145 z" fill="inherit" stroke="none" />
+   <!-- bent arm -->
+   <path d="M 189 145 L 211 145 L 206 220 L 158 290 L 142 290 L 184 220 L 189 145 z" fill="inherit" stroke="inherit" />
+   <circle r="11.0" cx="200" cy="145" fill="inherit" />
+   <circle r="8.0" cx="150" cy="290" fill="inherit" />
+   <path d="M 189 145 L 211 145 L 206 220 L 158 290 L 142 290 L 184 220 L 189 145 z" fill="inherit" stroke="none" />
+ </g>
 </defs>
 <!-- spinning background to detect missing fill -->
 <g clip-path="url(#trim-to-view)">
@@ -59,5 +90,12 @@
 <use href="#backpanel" fill="#cc0" />
 <use href="#sidepanels" fill="#dd3" />
 <!--use href="#footpanel" fill="#c9f" /-->
+<g fill="#eca">
+  <use href="#head" />
+  <use href="#legs" />
+</g>
+<use href="#bodice" fill="red" />
+<use href="#skirt" fill="#9f9" />
+<use href="#arms" fill="#eca" />
 </g>
 </svg>
