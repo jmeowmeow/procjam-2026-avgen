@@ -58,6 +58,6 @@
 <g stroke="black">
 <use href="#backpanel" fill="#cc0" />
 <use href="#sidepanels" fill="#dd3" />
-<use href="#footpanel" fill="#c9f" />
+<!--use href="#footpanel" fill="#c9f" /-->
 </g>
 </svg>
