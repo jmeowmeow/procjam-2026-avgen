@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<!-- Derived from the "Cheap Bots Done Quick" Tracery preview page -->
+<!-- therefore refs to "bot" output driven by the Tracery grammar  -->
+<head>
+  <meta charset="UTF-8">
+  <!-- you can add the rest of the usual meta tags you want to use here -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Ctext%20x='0'%20y='14'%3E💃%3C/text%3E%3C/svg%3E" type="image/svg+xml" />
+
+  <title>Summer Girl Tracery Preview</title>
+
+  <script src="./tracerynode.js"></script>
+
+  <!--  change the names of these two files to match the file names for this particular bot. All files, including the tracerynode.js, need to be inside the same folder to work -->
+  <script src="./summergirltracery.txt"></script>
+  <script src="./summergirlscript.js"></script>
+  <!-- don't forget to add a style sheet if you want to use one -->
+<style>
+p.output { font-size: 2em; }
+</style>
+</head>
+
+<body>
+<div> <!-- this div pretty much needs to stay as it is, but you can add whatever other web page stuff you would like around it -->
+<button id="new">. . new . .</button>
+<p class="output" id="output"> </p>
+</div>
+<h1>Summer Girl Tracery Preview</h1>
+
+Uses Tracery (by Kate Compton, under Apache Server License v2) to compose random Summer Girl block descriptions from the included grammar. More proximately, this Tracery grammar preview page is derived from Nora Reed and the Cheap Bots Done Quick template for Tracery bot composition.
+<br/>
+<hr />
+Here is the Tracery grammar as a read-only panel:<br/>
+<iframe src="summergirltracery.txt" width="100%">
+</iframe>
+<hr />
+Here is the script which launches Tracery on the grammar and wires up the "New" button:<br/>
+<iframe src="summergirlscript.js" width="100%">
+</iframe>
+
+</body>
+
+</html>

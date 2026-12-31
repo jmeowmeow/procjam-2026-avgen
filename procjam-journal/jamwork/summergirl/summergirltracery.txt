@@ -1,0 +1,101 @@
+const SummerGirlTracery = {
+  "bright": [
+    "yellow",
+    "white",
+    "light blue",
+    "light green",
+    "pink",
+    "lavender",
+    "teal",
+    "orange"
+  ],
+  "dark": [
+    "brown",
+    "dark gray",
+    "red",
+    "blue",
+    "green",
+    "purple"
+  ],
+  "color": [
+    "#bright#",
+    "#dark#"
+  ],
+  "haircolor": ["#bright#", "#dark#", "black", "pale blonde", "honey blonde", "brown", "striped #bright# and #dark#", "#dark# with a #bright# stripe", "auburn", "chestnut", "silver"],
+  "leftright": [
+    "left",
+    "right"
+  ],
+  "dollbox": [
+    "a perspective-rendered box with pale purple floor, #bright# sides, and #dark# back"
+  ],
+  "fabric": [
+    "#dark# and #bright# plaid",
+    "#bright# and #dark# striped",
+    "#dark# linen",
+    "#bright# cotton"
+  ],
+  "nonfabric": [
+    "#color# vinyl",
+    "#dark# neoprene",
+    "#bright# oilcloth"
+  ],
+  "material": [
+    "#fabric#",
+    "#nonfabric#"
+  ],
+  "shape": [
+    "large round",
+    "square",
+    "rectangular",
+    "hexagonal",
+    "small round",
+    "cropped diamond shaped"
+  ],
+  "skin": [
+    "pale",
+    "pink",
+    "tan",
+    "brown",
+    "sunburned",
+    "golden"
+  ],
+  "top": [
+    "#fabric# bodice", "#fabric# blouse"
+    ],
+  "skirt": [
+    "a flared #fabric# knee skirt", "a mid-thigh #fabric# skirt", "a #fabric# skirt coming to a point below the knees"
+    ],
+  "frontdress": [
+     "sleeveless #top# and #skirt#", "sleeveless high-waisted #fabric# dress", "knee-length #fabric# dress with a broad top"
+    ],
+  "feet": ["feet together", "feet to one side", "feet spread", "one leg crossed over the other"],
+  "shoes": ["#color# slippers", "#material# sandals"],
+  "legs": ["#feet#, wearing #shoes#" ],
+  "bag": ["#shape# #material# bag"],
+  "held": ["over the shoulder on the #leftright# hip", "from the shoulder on the #leftright# side in front at waist level", "in front with her wrists crossed at her waist", "in front at knee level with her hands together", "in front held from the #leftright# with her other arm crossed"],
+  "decoration": ["#color# bow", "#color# ribbon"],
+  "ribbon": ["#color# bow", "#color# ribbon", "#color# band"],
+  "ribbons": ["#ribbon#s"],
+  "frontstyle": [
+    "in a cap cut over her ears with a a #leftright# part and a #decoration# on that side of her head",
+    "pulled back with a #ribbon# over her #leftright# shoulder",
+    "in a short curly parted style with a #decoration# on the #leftright# side",
+    "in a wavy short style with paired #ribbons# on both sides",
+    "gathered forward with a #ribbon# in a short tail over her #leftright# shoulder toward the center"
+    ],
+  "frontfacing": [
+    "with #haircolor# hair #frontstyle#, standing in a #frontdress# with #legs#, carrying a #bag# #held#"
+  ],
+  "backstyle": ["gathered in a #ribbon# and draped to the front over her #leftright# shoulder", "gathered in a #ribbon# into a short tail between her shoulders"],
+  "rearfacing": [
+    "with #haircolor# hair #backstyle#, standing upright with feet together, wearing low-heeled #dark# shoes, arms down in front, bare #skin# shoulders, a #fabric# knee-length sundress, with a #bag# over her #leftright# shoulder resting on the same hip"
+  ],
+  "doll": [
+    "a front-facing doll, #frontfacing#",
+    "a doll turned away, #rearfacing#"
+  ],
+  "origin": [
+    "A picture of #doll#, framed by #dollbox#."
+  ]
+}
